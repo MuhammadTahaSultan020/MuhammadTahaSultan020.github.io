@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VariantScope — Cancer Genomics AI by Muhammad Taha Sultan</title>
+<meta name="description" content="VariantScope: leakage-aware prediction of missense variant pathogenicity from 67,382 ClinVar variants, by Muhammad Taha Sultan, BS Bioinformatics student at Quaid-i-Azam University, Islamabad.">
+<meta name="theme-color" content="#050810">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="author" content="Muhammad Taha Sultan">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://muhammadtahasultan020.github.io/variantscope.html">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="VariantScope — Cancer Genomics AI by Muhammad Taha Sultan">
+<meta property="og:description" content="Leakage-aware missense variant pathogenicity prediction on 67,382 ClinVar variants. LightGBM AUROC 0.757 on genes the model never saw.">
+<meta property="og:url" content="https://muhammadtahasultan020.github.io/variantscope.html">
+<meta property="og:image" content="https://muhammadtahasultan020.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "VariantScope",
+  "description": "Leakage-aware prediction of missense variant pathogenicity from ClinVar, evaluated gene-disjoint.",
+  "url": "https://muhammadtahasultan020.github.io/variantscope.html",
+  "codeRepository": "https://github.com/MuhammadTahaSultan020/variantscope",
+  "programmingLanguage": "Python",
+  "author": {"@type": "Person", "name": "Muhammad Taha Sultan", "url": "https://muhammadtahasultan020.github.io/", "affiliation": {"@type": "CollegeOrUniversity", "name": "Quaid-i-Azam University"}}
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=1">
+</head>
+<body>
+<nav aria-label="Page sections"><div class="wrap">
+  <a class="logo" href="/">Muhammad <span>Taha Sultan</span></a>
+  <ul><li><a href="/#about">About</a></li><li><a href="/#projects">Projects</a></li><li><a href="/#skills">Skills</a></li><li><a href="/#contact">Contact</a></li></ul>
+</div></nav>
+<main id="main"><div class="wrap">
+  <section aria-labelledby="vs-h" style="padding-top:8rem">
+    <p class="kicker">Project · Cancer Genomics AI</p>
+    <h1 id="vs-h" style="font-size:clamp(2.2rem,6vw,3.6rem)">VariantScope</h1>
+    <p class="sec-lead">Leakage-aware prediction of missense variant pathogenicity, by <strong>Muhammad Taha Sultan</strong>, BS Bioinformatics student at Quaid-i-Azam University, Islamabad.</p>
+    <div class="stats" style="margin-top:2rem">
+      <div class="stat"><b>67,382</b><span>quality-filtered ClinVar missense variants (25,726 pathogenic, 41,656 benign)</span></div>
+      <div class="stat"><b>7,510</b><span>genes represented in the dataset</span></div>
+      <div class="stat"><b>0.757</b><span>LightGBM AUROC under gene-disjoint evaluation</span></div>
+      <div class="stat"><b>0.832</b><span>AUPRC on the cancer-gene subset (AUROC 0.727)</span></div>
+    </div>
+  </section>
+  <section aria-labelledby="why-h">
+    <h2 id="why-h">Why gene-disjoint evaluation?</h2>
+    <p class="sec-lead">Most variant-pathogenicity models are tested on a random split, so variants from the same gene appear in both training and test data — the model can memorise which genes are usually pathogenic instead of learning what makes a variant harmful. VariantScope tests on genes the model never saw during training, and includes a gene-identity null model that exposes how much of the usual score is memorisation. The honest score is lower, and it is the one that matters for a new gene.</p>
+  </section>
+  <section aria-labelledby="method-h">
+    <h2 id="method-h">Method</h2>
+    <p class="sec-lead">Pathogenic versus benign missense variants from ClinVar, quality-filtered, with amino-acid change properties, BLOSUM and Grantham features. Logistic regression, random forest and LightGBM are compared under random and gene-disjoint splits, with a headline analysis on cancer genes. The next phase adds ESM2 protein language model embeddings with a full ablation.</p>
+    <div class="btn-row" style="margin-top:1.6rem">
+      <a rel="noopener" class="btn btn-primary" href="https://github.com/MuhammadTahaSultan020/variantscope">View code on GitHub</a>
+      <a class="btn btn-ghost" href="/#projects">All projects</a>
+    </div>
+  </section>
+</div></main>
+<footer><div class="wrap">
+  <p>© 2026 Muhammad Taha Sultan · BS Bioinformatics, Quaid-i-Azam University, Islamabad</p>
+  <p><a href="/">Home</a> · <a rel="noopener" href="https://github.com/MuhammadTahaSultan020">GitHub</a> · <a rel="noopener" href="https://orcid.org/0009-0004-8849-6334">ORCID</a></p>
+</div></footer>
+</body>
+</html>
