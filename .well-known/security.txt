@@ -1,0 +1,4 @@
+Contact: https://github.com/MuhammadTahaSultan020
+Expires: 2027-12-24T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://muhammadtahasultan020.github.io/.well-known/security.txt
