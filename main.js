@@ -98,20 +98,20 @@ function initHelix(){
   var camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100);
   camera.position.set(0, 0, 13);
 
-  scene.fog = new THREE.Fog(0xf3eee3, 11, 24);
+  scene.fog = new THREE.Fog(0xf6f9fb, 11, 24);
   var group = new THREE.Group();
   scene.add(group);
-  scene.add(new THREE.AmbientLight(0xfff4e0, 0.75));
+  scene.add(new THREE.AmbientLight(0xe0f2fe, 0.75));
   var key = new THREE.DirectionalLight(0xffffff, 1.15); key.position.set(5, 7, 8); scene.add(key);
-  var rim = new THREE.PointLight(0xe4572e, 1.4, 30); rim.position.set(-7, -4, 5); scene.add(rim);
-  var fill = new THREE.PointLight(0x0f766e, 1.1, 30); fill.position.set(7, -6, 4); scene.add(fill);
+  var rim = new THREE.PointLight(0xd97706, 1.4, 30); rim.position.set(-7, -4, 5); scene.add(rim);
+  var fill = new THREE.PointLight(0x0891b2, 1.1, 30); fill.position.set(7, -6, 4); scene.add(fill);
   var N = 90, turns = 3.2, height = 15, radius = 1.55;
-  var colors = [0x0b5f56, 0xe4572e, 0x17150f, 0xd99a2b];
+  var colors = [0x0e7490, 0xd97706, 0x0a2540, 0x0891b2];
   var sphereGeo = new THREE.SphereGeometry(0.115, 20, 20);
   var mats = colors.map(function(c){
     return new THREE.MeshStandardMaterial({color: c, roughness: 0.32, metalness: 0.12});
   });
-  var rungMat = new THREE.LineBasicMaterial({color: 0x17150f, transparent: true, opacity: 0.35});
+  var rungMat = new THREE.LineBasicMaterial({color: 0x0a2540, transparent: true, opacity: 0.35});
   var strandPts = [[], []];
   for (var i = 0; i < N; i++){
     var t = i / (N - 1), ang = t * turns * Math.PI * 2, y = (t - 0.5) * height;
@@ -128,7 +128,7 @@ function initHelix(){
       group.add(new THREE.Line(g, rungMat));
     }
   }
-  [0x0b5f56, 0xbc3f12].forEach(function(c, s){
+  [0x0e7490, 0xb45309].forEach(function(c, s){
     var curve = new THREE.CatmullRomCurve3(strandPts[s]);
     var tube = new THREE.Mesh(
       new THREE.TubeGeometry(curve, 220, 0.045, 8, false),
@@ -144,7 +144,7 @@ function initHelix(){
   }
   pGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
   var particles = new THREE.Points(pGeo, new THREE.PointsMaterial({
-    color: 0x57503f, size: 0.05, transparent: true, opacity: 0.5}));
+    color: 0x3f556b, size: 0.05, transparent: true, opacity: 0.5}));
   scene.add(particles);
 
   var mouseX = 0, mouseY = 0;
@@ -202,7 +202,7 @@ function initP5(){
   function start(){
     if (started) return; started = true;
     new p5(function(p){
-      var letters = [], bases = "ATGC", cols = ["#5ec8b8", "#e4572e", "#f3eee3", "#d99a2b"];
+      var letters = [], bases = "ATGC", cols = ["#67e8f9", "#f59e0b", "#eef6fa", "#22d3ee"];
       function make(){
         letters = [];
         var n = Math.min(90, Math.floor(p.width / 16));
