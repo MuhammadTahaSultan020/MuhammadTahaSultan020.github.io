@@ -97,7 +97,7 @@
     <div class="btn-row hero-anim">
       <a rel="noopener" class="btn btn-primary magnetic" href="https://github.com/MuhammadTahaSultan020" aria-label="GitHub profile of Muhammad Taha Sultan">View GitHub profile</a>
       <a class="btn btn-ghost magnetic" href="#projects">Explore projects</a>
-      <a rel="noopener" class="btn btn-ghost magnetic" href="https://github.com/MuhammadTahaSultan020/variantscope">VariantScope — latest project</a>
+      <a class="btn btn-ghost magnetic" href="/variantscope.html">VariantScope — live demo</a>
     </div>
     <p class="scroll-hint hero-anim" aria-hidden="true">Scroll</p>
   </div>
@@ -106,10 +106,10 @@
 <main id="main" tabindex="-1">
   <div class="wrap">
     <div class="stats" aria-label="Project highlights in numbers">
-      <div class="stat reveal"><b><span class="count" data-count="67382">67,382</span></b><span>ClinVar missense variants modelled in VariantScope across 7,510 genes</span></div>
+      <div class="stat reveal"><b><span class="count" data-count="67382">67,382</span></b><span>ClinVar missense variants modelled in VariantScope across 7,422 genes</span></div>
       <div class="stat reveal"><b><span class="count" data-count="100">100</span>%</b><span>concordance with a published multidrug-resistant isolate profile</span></div>
       <div class="stat reveal"><b><span class="count" data-count="97.75" data-decimals="2">97.75</span>%</b><span>accuracy of the CTCF motif CNN on ENCODE ChIP-seq sites</span></div>
-      <div class="stat reveal"><b><span class="count" data-count="0.757" data-decimals="3">0.757</span></b><span>AUROC on genes the VariantScope model had never seen (gene-disjoint test)</span></div>
+      <div class="stat reveal"><b><span class="count" data-count="0.896" data-decimals="3">0.896</span></b><span>AUROC on genes the VariantScope model had never seen (gene-disjoint test)</span></div>
     </div>
 
     <div class="marquee" aria-hidden="true">
@@ -123,9 +123,9 @@
       <h2 id="about-h" class="reveal">Decoding genomes,<br><span class="grad-text">one pipeline at a time.</span></h2>
       <p class="reveal">I'm a Bioinformatics student at Quaid-i-Azam University with a passion for AI in genomics, medicine, and drug discovery. I love exploring biological data, building tools, and finding insights that can make a real impact. I'm curious, hands-on, and always eager to learn, experiment, and collaborate on meaningful projects.</p>
       <p class="reveal">I am a bioinformatics undergraduate at <strong>Quaid-i-Azam University (QAU), Islamabad</strong>, interested in genomics, variant analysis, antimicrobial resistance (AMR) surveillance, and machine learning in biology. My projects use real, publicly available sequencing and gene-expression data — from raw reads through quality control, alignment and variant calling, to assembly-based resistance-gene screening validated against published clinical isolates.</p>
-      <p class="reveal">My latest project, <strong>VariantScope</strong>, predicts whether missense variants are pathogenic or benign from 67,382 quality-filtered ClinVar variants — evaluated honestly on genes the model never saw during training, so the score reflects real generalisation, not memorisation.</p>
+      <p class="reveal">My latest project, <strong>VariantScope</strong>, predicts whether missense variants are pathogenic or benign from 66,133 wild-type-validated ClinVar variants with ESM2 protein language model embeddings — evaluated honestly on genes the model never saw during training, so the score reflects real generalisation, not memorisation.</p>
       <p class="reveal">I care about reproducible workflows: Conda environments, Nextflow pipelines, and honest reporting of limitations and mistakes alongside results.</p>
-      <div class="now reveal"><span class="dot" aria-hidden="true"></span><p><strong>Currently:</strong> extending VariantScope with ESM2 protein language model embeddings and ablation analysis.</p><a rel="noopener" href="https://github.com/MuhammadTahaSultan020/variantscope">Follow the project →</a></div>
+      <div class="now reveal"><span class="dot" aria-hidden="true"></span><p><strong>Currently:</strong> VariantScope live demo — ESM2 + LightGBM inference running entirely in your browser.</p><a href="/variantscope.html">Try the live demo →</a></div>
     </section>
 
     <section id="projects" aria-labelledby="projects-h">
@@ -142,8 +142,9 @@
         <article class="card featured reveal" data-cat="ai genomics"><span class="beam" aria-hidden="true"></span>
           <span class="num">/ 01</span><span class="badge">Latest</span>
           <h3><a rel="noopener" href="https://github.com/MuhammadTahaSultan020/variantscope">VariantScope — Cancer Genomics AI</a></h3>
-          <p>Leakage-aware prediction of missense variant pathogenicity from 67,382 quality-filtered ClinVar variants (25,726 pathogenic, 41,656 benign) across 7,510 genes. Instead of a flattering random split, the model is tested on genes it never saw in training — and a gene-identity null model exposes how much of the usual score is memorisation.<span class="result">LightGBM AUROC 0.757 gene-disjoint · cancer-gene subset AUROC 0.727, AUPRC 0.832.</span></p>
-          <ul class="tags"><li>Cancer genomics</li><li>ClinVar</li><li>LightGBM</li><li>Variant interpretation</li><li>Machine learning</li></ul>
+          <p>Leakage-aware prediction of missense variant pathogenicity from 66,133 wild-type-validated ClinVar variants across 7,422 genes, combining amino-acid features with ESM2 protein language model embeddings. Instead of a flattering random split, the model is tested on genes it never saw in training — and a gene-identity null model exposes how much of the usual score is memorisation.<span class="result">ESM2 + LightGBM AUROC 0.896 gene-disjoint · cancer-gene subset AUROC 0.907, AUPRC 0.948.</span></p>
+          <ul class="tags"><li>Cancer genomics</li><li>ClinVar</li><li>ESM2</li><li>LightGBM</li><li>ONNX</li><li>Machine learning</li></ul>
+          <a class="go" href="/variantscope.html">Live demo →</a>
           <a rel="noopener" class="go" href="https://github.com/MuhammadTahaSultan020/variantscope">View repository →</a>
         </article>
         <article class="card reveal" data-cat="genomics"><span class="beam" aria-hidden="true"></span>
