@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VariantScope — Cancer Genomics AI by Muhammad Taha Sultan</title>
-<meta name="description" content="VariantScope: leakage-aware prediction of missense variant pathogenicity from 67,382 ClinVar variants, by Muhammad Taha Sultan, BS Bioinformatics student at Quaid-i-Azam University, Islamabad.">
+<meta name="description" content="VariantScope live demo: predict missense variant pathogenicity in your browser with ESM2 embeddings and LightGBM. Gene-disjoint AUROC 0.896 on 66,133 ClinVar variants. By Muhammad Taha Sultan, Quaid-i-Azam University.">
 <meta name="theme-color" content="#050810">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net https://rest.uniprot.org; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="author" content="Muhammad Taha Sultan">
 <meta name="robots" content="index, follow">
@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
 <meta property="og:type" content="article">
 <meta property="og:title" content="VariantScope — Cancer Genomics AI by Muhammad Taha Sultan">
-<meta property="og:description" content="Leakage-aware missense variant pathogenicity prediction on 67,382 ClinVar variants. LightGBM AUROC 0.757 on genes the model never saw.">
+<meta property="og:description" content="Live in-browser demo: ESM2 + LightGBM missense pathogenicity prediction, gene-disjoint AUROC 0.896 on 66,133 ClinVar variants.">
 <meta property="og:url" content="https://muhammadtahasultan020.github.io/variantscope.html">
 <meta property="og:image" content="https://muhammadtahasultan020.github.io/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -46,11 +46,42 @@
     <h1 id="vs-h" style="font-size:clamp(2.2rem,6vw,3.6rem)">VariantScope</h1>
     <p class="sec-lead">Leakage-aware prediction of missense variant pathogenicity, by <strong>Muhammad Taha Sultan</strong>, BS Bioinformatics student at Quaid-i-Azam University, Islamabad.</p>
     <div class="stats" style="margin-top:2rem">
-      <div class="stat"><b>67,382</b><span>quality-filtered ClinVar missense variants (25,726 pathogenic, 41,656 benign)</span></div>
-      <div class="stat"><b>7,510</b><span>genes represented in the dataset</span></div>
-      <div class="stat"><b>0.757</b><span>LightGBM AUROC under gene-disjoint evaluation</span></div>
-      <div class="stat"><b>0.832</b><span>AUPRC on the cancer-gene subset (AUROC 0.727)</span></div>
+      <div class="stat"><b>66,133</b><span>WT-validated ClinVar missense variants used for modelling (of 67,382 quality-filtered)</span></div>
+      <div class="stat"><b>7,422</b><span>genes represented in the modelled dataset</span></div>
+      <div class="stat"><b>0.896</b><span>ESM2 + LightGBM AUROC under gene-disjoint evaluation</span></div>
+      <div class="stat"><b>0.907</b><span>AUROC on the cancer-gene subset (AUPRC 0.948)</span></div>
     </div>
+  </section>
+
+  <section class="demo-box" aria-labelledby="demo-h">
+    <p class="kicker">Live demo · runs in your browser</p>
+    <h2 id="demo-h">Try VariantScope</h2>
+    <p class="sec-lead">Enter a gene and a missense protein change. The ESM2 protein language model and the classifier run <strong>entirely in your browser</strong> (ONNX Runtime Web) — your variant never leaves this page. First run downloads about 10 MB of model files, cached afterwards.</p>
+    <form class="demo-form" id="demo-form">
+      <label>Gene symbol
+        <input id="gene" name="gene" type="text" placeholder="TP53" autocomplete="off" required>
+      </label>
+      <label>Protein change
+        <input id="change" name="change" type="text" placeholder="p.Arg248Gln or R248Q" autocomplete="off" required>
+      </label>
+      <button class="btn btn-primary" id="demo-btn" type="submit">Predict pathogenicity</button>
+    </form>
+    <div class="demo-examples">
+      <span>Examples:</span>
+      <button type="button" data-example="TP53 R248Q">TP53 R248Q · pathogenic</button>
+      <button type="button" data-example="KRAS G12D">KRAS G12D · pathogenic</button>
+      <button type="button" data-example="BRCA1 C61G">BRCA1 C61G · pathogenic</button>
+      <button type="button" data-example="APC S79G">APC S79G · benign</button>
+      <button type="button" data-example="APC R99W">APC R99W · benign</button>
+    </div>
+    <p id="demo-status" role="status" aria-live="polite"></p>
+    <div class="demo-result" id="demo-result" hidden>
+      <h3 id="res-title"></h3>
+      <div class="res-row"><span id="res-prob"></span><span id="res-band"></span></div>
+      <div class="res-bar" aria-hidden="true"><div id="res-bar-fill"></div></div>
+      <p id="res-explain"></p>
+    </div>
+    <p class="demo-note"><strong>Research only.</strong> VariantScope is a student research model, not a clinical tool. Predictions are calibrated probabilities from a model evaluated gene-disjoint (AUROC 0.896); they are not a diagnosis and must not guide medical decisions. Example variants above were in the training data; performance on truly novel genes is what the gene-disjoint evaluation measures. Sequences for 58 cancer genes are bundled; other genes are fetched from UniProt by symbol only.</p>
   </section>
   <section aria-labelledby="why-h">
     <h2 id="why-h">Why gene-disjoint evaluation?</h2>
@@ -58,7 +89,7 @@
   </section>
   <section aria-labelledby="method-h">
     <h2 id="method-h">Method</h2>
-    <p class="sec-lead">Pathogenic versus benign missense variants from ClinVar, quality-filtered, with amino-acid change properties, BLOSUM and Grantham features. Logistic regression, random forest and LightGBM are compared under random and gene-disjoint splits, with a headline analysis on cancer genes. The next phase adds ESM2 protein language model embeddings with a full ablation.</p>
+    <p class="sec-lead">Pathogenic versus benign missense variants from ClinVar, quality-filtered and wild-type-validated against UniProt (98.15% match). Features combine amino-acid change properties (BLOSUM, Grantham, physicochemical deltas) with ESM2-8M protein language model embeddings — mutant-minus-wild-type delta, mean window embedding, and zero-shot log-odds over a ±100 amino-acid window. Ablation under gene-disjoint evaluation: phase-1 features alone AUROC 0.768, ESM2 alone 0.891, combined 0.896. Random-split scores inflate to 0.946 because window embeddings act as protein fingerprints — the gene-disjoint number is the honest one.</p>
     <div class="btn-row" style="margin-top:1.6rem">
       <a rel="noopener" class="btn btn-primary" href="https://github.com/MuhammadTahaSultan020/variantscope">View code on GitHub</a>
       <a class="btn btn-ghost" href="/#projects">All projects</a>
@@ -69,5 +100,6 @@
   <p>© 2026 Muhammad Taha Sultan · BS Bioinformatics, Quaid-i-Azam University, Islamabad</p>
   <p><a href="/">Home</a> · <a rel="noopener" href="https://github.com/MuhammadTahaSultan020">GitHub</a> · <a rel="noopener" href="https://orcid.org/0009-0004-8849-6334">ORCID</a></p>
 </div></footer>
+<script src="/variantscope/demo.js?v=1" defer></script>
 </body>
 </html>
