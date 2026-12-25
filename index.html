@@ -7,6 +7,8 @@
 <title>Muhammad Taha Sultan | Bioinformatics, Quaid-i-Azam University</title>
 <meta name="description" content="Muhammad Taha Sultan is a BS Bioinformatics student at Quaid-i-Azam University, Islamabad — cancer genomics AI, variant interpretation, genomics pipelines and antimicrobial resistance.">
 <meta name="theme-color" content="#050810">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="author" content="Muhammad Taha Sultan">
 <meta name="robots" content="index, follow">
@@ -49,7 +51,6 @@
     "url": "https://muhammadtahasultan020.github.io/",
     "description": "BS Bioinformatics student at Quaid-i-Azam University, Islamabad, working on cancer genomics AI, variant interpretation, genomics pipelines, antimicrobial resistance detection and machine learning for biology.",
     "jobTitle": "BS Bioinformatics Student",
-    "email": "mailto:mtaha.42413020@ncb.qau.edu.pk",
     "affiliation": {
       "@type": "CollegeOrUniversity",
       "name": "Quaid-i-Azam University",
@@ -65,154 +66,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#050810;--bg2:#0a0f1e;--panel:rgba(255,255,255,.04);--line:rgba(255,255,255,.10);
-  --ink:#eef2fb;--muted:#a9b6d3;--teal:#2dd4bf;--cyan:#38bdf8;--violet:#a78bfa;--orange:#fb923c;
-  --grad:linear-gradient(90deg,var(--teal),var(--cyan),var(--violet),var(--orange),var(--teal));
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:5rem}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.65;overflow-x:hidden}
-::selection{background:rgba(45,212,191,.35)}
-a{color:var(--teal)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:4px}
-.skip{position:absolute;left:-9999px;top:0;background:#fff;color:#050810;padding:.6rem 1rem;z-index:50;font-weight:700}
-.skip:focus{left:0}
-.wrap{max-width:1120px;margin:0 auto;padding:0 1.25rem;position:relative;z-index:2}
-h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.12}
-.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
-
-/* ambient glow orbs (Magic UI style) */
-.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;pointer-events:none}
-.orb-a{width:480px;height:480px;background:#0e7490;top:-160px;left:-120px}
-.orb-b{width:420px;height:420px;background:#5b21b6;top:10%;right:-160px;opacity:.35}
-
-/* nav */
-nav{position:fixed;inset:0 0 auto 0;z-index:40;backdrop-filter:blur(14px);background:rgba(5,8,16,.72);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:.7rem;padding-bottom:.7rem}
-.logo{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--ink);text-decoration:none;font-size:1.05rem;white-space:nowrap}
-.logo span{background:var(--grad);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradslide 6s linear infinite}
-nav ul{display:flex;gap:1.3rem;list-style:none;margin:0;padding:0;flex-wrap:wrap;justify-content:flex-end}
-nav ul a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.92rem;padding:.5rem .15rem;display:inline-block}
-nav ul a:hover{color:var(--ink)}
-@media(max-width:640px){nav ul{gap:.7rem}nav ul a{font-size:.85rem}}
-
-/* hero */
-.hero-photo{width:150px;height:150px;border-radius:50%;object-fit:cover;border:3px solid rgba(45,212,191,.65);box-shadow:0 0 0 6px rgba(45,212,191,.12),0 18px 50px rgba(0,0,0,.55);margin-bottom:1.6rem}
-header.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:8rem 0 5rem;overflow:hidden;background:radial-gradient(1100px 600px at 80% 20%,rgba(56,189,248,.14),transparent 60%),radial-gradient(900px 500px at 10% 90%,rgba(45,212,191,.12),transparent 60%),var(--bg)}
-#helix-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0}
-.hero-fade{position:absolute;inset:auto 0 0 0;height:180px;background:linear-gradient(transparent,var(--bg));z-index:1;pointer-events:none}
-.eyebrow{display:inline-flex;align-items:center;gap:.55rem;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:.35rem .95rem;font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#bfe9e2}
-.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal);animation:pulse 2s ease-in-out infinite}
-@keyframes pulse{50%{opacity:.35}}
-h1{font-size:clamp(2.7rem,8vw,5.4rem);font-weight:700;margin:1.4rem 0 .4rem;letter-spacing:-.02em}
-.grad-text{background:var(--grad);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradslide 7s linear infinite}
-@keyframes gradslide{to{background-position:220% 0}}
-.subtitle{font-size:clamp(1.1rem,3vw,1.5rem);font-weight:600;color:#dbe6fb;margin:.2rem 0 1.1rem}
-.subtitle .uni{border-bottom:3px solid var(--orange)}
-.lead{max-width:42rem;color:var(--muted);font-size:1.06rem;margin:0 0 2.1rem}
-.btn-row{display:flex;flex-wrap:wrap;gap:.9rem}
-.btn{position:relative;display:inline-block;padding:.85rem 1.7rem;border-radius:999px;font-weight:700;text-decoration:none;overflow:hidden;will-change:transform}
-.btn-primary{color:#04211d;background:linear-gradient(90deg,var(--teal),var(--cyan))}
-.btn-primary::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:shimmer 3.2s ease-in-out infinite}
-@keyframes shimmer{55%,100%{transform:translateX(120%)}}
-.btn-ghost{color:var(--ink);border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.04);backdrop-filter:blur(6px)}
-.btn-ghost:hover{border-color:var(--teal)}
-.scroll-hint{margin-top:3.2rem;color:var(--muted);font-size:.85rem;letter-spacing:.2em;text-transform:uppercase}
-.scroll-hint::after{content:"↓";display:block;font-size:1.2rem;margin-top:.3rem;animation:bob 1.8s ease-in-out infinite;color:var(--teal)}
-@keyframes bob{50%{transform:translateY(7px)}}
-
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:1rem;margin:-2.2rem 0 0;position:relative;z-index:3}
-.stat{background:rgba(10,15,30,.85);border:1px solid var(--line);border-radius:18px;padding:1.4rem 1.5rem;backdrop-filter:blur(10px)}
-.stat b{display:block;font-family:"Space Grotesk",sans-serif;font-size:2.1rem;line-height:1.1;background:var(--grad);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
-.stat span{color:var(--muted);font-size:.92rem}
-
-/* marquee (Magic UI) */
-.marquee{overflow:hidden;margin:3.6rem 0 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.marquee-track{display:flex;gap:.8rem;width:max-content;animation:marquee 34s linear infinite;padding:.2rem 0}
-.marquee:hover .marquee-track{animation-play-state:paused}
-@keyframes marquee{to{transform:translateX(-50%)}}
-.chip{border:1px solid var(--line);background:var(--panel);color:#cfe3ff;border-radius:999px;padding:.45rem 1.05rem;font-weight:600;font-size:.9rem;white-space:nowrap}
-.chip i{font-style:normal;color:var(--teal);margin-right:.45rem}
-
-/* sections */
-section{padding:5.2rem 0 0;position:relative}
-.kicker{font-family:"JetBrains Mono",monospace;color:var(--teal);font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;margin:0 0 .5rem}
-h2{font-size:clamp(1.9rem,4.5vw,2.7rem);margin:0 0 1rem;letter-spacing:-.01em}
-.sec-lead{color:var(--muted);max-width:44rem;margin:0 0 1rem}
-#about p{color:var(--muted);max-width:46rem;font-size:1.05rem}
-#about p strong{color:var(--ink)}
-
-/* project cards: spotlight + border beam (Magic UI recreations) */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:1.2rem;margin-top:2rem}
-.card{position:relative;border-radius:20px;padding:1.7rem 1.7rem 1.5rem;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;transition:transform .35s ease,border-color .35s ease}
-.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(56,189,248,.16),transparent 65%);opacity:0;transition:opacity .35s;pointer-events:none}
-.card:hover{transform:translateY(-6px);border-color:rgba(45,212,191,.55)}
-.card:hover::before{opacity:1}
-.card .beam{position:absolute;inset:-1px;border-radius:20px;padding:1px;background:conic-gradient(from var(--beam-angle,0deg),transparent 0 78%,var(--teal) 88%,var(--cyan) 93%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s;pointer-events:none}
-.card:hover .beam{opacity:1;animation:beamspin 2.6s linear infinite}
-@property --beam-angle{syntax:"<angle>";initial-value:0deg;inherits:false}
-@keyframes beamspin{to{--beam-angle:360deg}}
-.card .num{font-family:"JetBrains Mono",monospace;color:var(--teal);font-size:.85rem}
-.card h3{margin:.55rem 0 .6rem;font-size:1.28rem}
-.card h3 a{color:var(--ink);text-decoration:none}
-.card h3 a:hover{color:var(--teal)}
-.card p{margin:0 0 1rem;color:var(--muted);font-size:.98rem;flex:1}
-.result{display:block;margin-top:.7rem;font-weight:700;color:#7ef0dd}
-.tags{list-style:none;display:flex;flex-wrap:wrap;gap:.45rem;padding:0;margin:0}
-.tags li{border:1px solid rgba(45,212,191,.35);color:#a7f3e8;font-size:.76rem;font-weight:600;padding:.16rem .65rem;border-radius:999px}
-.card .go{margin-top:1.15rem;font-weight:700;font-size:.92rem;text-decoration:none}
-.card .go:hover{text-decoration:underline}
-
-/* p5 sequence band */
-.seq-band{position:relative;margin-top:5.2rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2);overflow:hidden}
-#p5-holder{position:absolute;inset:0;opacity:.85}
-#p5-holder canvas{display:block}
-.seq-inner{position:relative;z-index:2;padding:4.2rem 0;text-align:center;pointer-events:none}
-.seq-inner h2{margin-bottom:.6rem}
-.seq-inner p{color:var(--muted);max-width:38rem;margin:0 auto}
-.seq-inner .mono{color:#7ef0dd;letter-spacing:.35em;font-size:.9rem}
-
-/* skills / education / contact */
-.skill-group{margin-top:1.6rem}
-.skill-group h3{margin:0 0 .7rem;font-size:1.05rem;color:#dbe6fb}
-.skills{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.55rem;margin:0}
-.skills li{border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:.92rem;padding:.45rem 1rem;border-radius:999px;transition:border-color .25s,transform .25s}
-.skills li:hover{border-color:var(--teal);transform:translateY(-2px)}
-.edu{position:relative;border-radius:20px;padding:1.8rem;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));border:1px solid var(--line);margin-top:1.6rem;overflow:hidden}
-.edu::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(var(--teal),var(--violet),var(--orange))}
-.edu h3{margin:0 0 .35rem;font-size:1.35rem}
-.edu p{margin:.2rem 0;color:var(--muted)}
-.contact-box{text-align:center;border:1px solid var(--line);border-radius:24px;padding:3rem 1.5rem;margin-top:1.8rem;background:radial-gradient(600px 300px at 50% 0%,rgba(56,189,248,.16),transparent 70%),var(--panel)}
-.contact-box p{color:var(--muted);max-width:36rem;margin:.4rem auto 1.8rem}
-.contact-box .btn-row{justify-content:center}
-footer{margin-top:5.5rem;border-top:1px solid var(--line);padding:2.4rem 0;text-align:center;color:var(--muted);font-size:.94rem}
-footer a{color:#9fd8de}
-/* featured project + filters + now strip */
-.card.featured{border-color:rgba(45,212,191,.55);background:radial-gradient(700px 320px at 15% 0%,rgba(45,212,191,.16),transparent 65%),linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02))}
-@media(min-width:820px){.card.featured{grid-column:span 2}}
-.badge{display:inline-block;margin-left:.6rem;vertical-align:middle;font-family:"JetBrains Mono",monospace;font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#04211d;background:linear-gradient(90deg,var(--teal),var(--cyan));border-radius:999px;padding:.18rem .65rem}
-.filters{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.4rem}
-.filters button{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--muted);font:inherit;font-weight:600;font-size:.9rem;padding:.45rem 1.05rem;border-radius:999px;transition:border-color .25s,color .25s,background .25s}
-.filters button:hover{border-color:var(--teal);color:var(--ink)}
-.filters button[aria-pressed="true"]{background:linear-gradient(90deg,var(--teal),var(--cyan));color:#04211d;border-color:transparent}
-.card[hidden]{display:none}
-.now{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem 1.2rem;margin-top:2.2rem;border:1px solid rgba(45,212,191,.4);border-radius:18px;padding:1.15rem 1.4rem;background:rgba(10,15,30,.75)}
-.now .dot{width:10px;height:10px;border-radius:50%;background:var(--teal);box-shadow:0 0 14px var(--teal);animation:pulse 2s ease-in-out infinite;flex:none}
-.now p{margin:0;color:var(--muted);flex:1;min-width:min(320px,100%)}
-.now strong{color:var(--ink)}
-.now a{font-weight:700;text-decoration:none;white-space:nowrap}
-.now a:hover{text-decoration:underline}
-#to-top{position:fixed;right:1.1rem;bottom:1.1rem;z-index:45;width:46px;height:46px;border-radius:50%;border:1px solid rgba(45,212,191,.55);background:rgba(10,15,30,.88);color:var(--teal);font-size:1.15rem;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .3s,transform .3s}
-#to-top.show{opacity:1;pointer-events:auto;transform:none}
-@media(max-width:640px){nav .wrap{flex-wrap:wrap}nav ul{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}nav ul::-webkit-scrollbar{display:none}nav ul li{flex:none}}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
-}
-</style>
+<link rel="stylesheet" href="/style.css?v=1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -241,9 +95,9 @@ footer a{color:#9fd8de}
     <p class="subtitle hero-anim">BS Bioinformatics student at <span class="uni">Quaid-i-Azam University</span>, Islamabad</p>
     <p class="lead hero-anim">Muhammad Taha Sultan is a BS Bioinformatics student at Quaid-i-Azam University in Islamabad, Pakistan. He builds AI models for cancer genomics and variant interpretation, genomics pipelines for variant calling and antimicrobial resistance detection, and applies machine learning to biological sequences and gene-expression data.</p>
     <div class="btn-row hero-anim">
-      <a class="btn btn-primary magnetic" href="https://github.com/MuhammadTahaSultan020" aria-label="GitHub profile of Muhammad Taha Sultan">View GitHub profile</a>
+      <a rel="noopener" class="btn btn-primary magnetic" href="https://github.com/MuhammadTahaSultan020" aria-label="GitHub profile of Muhammad Taha Sultan">View GitHub profile</a>
       <a class="btn btn-ghost magnetic" href="#projects">Explore projects</a>
-      <a class="btn btn-ghost magnetic" href="https://github.com/MuhammadTahaSultan020/variantscope">VariantScope — latest project</a>
+      <a rel="noopener" class="btn btn-ghost magnetic" href="https://github.com/MuhammadTahaSultan020/variantscope">VariantScope — latest project</a>
     </div>
     <p class="scroll-hint hero-anim" aria-hidden="true">Scroll</p>
   </div>
@@ -271,7 +125,7 @@ footer a{color:#9fd8de}
       <p class="reveal">I am a bioinformatics undergraduate at <strong>Quaid-i-Azam University (QAU), Islamabad</strong>, interested in genomics, variant analysis, antimicrobial resistance (AMR) surveillance, and machine learning in biology. My projects use real, publicly available sequencing and gene-expression data — from raw reads through quality control, alignment and variant calling, to assembly-based resistance-gene screening validated against published clinical isolates.</p>
       <p class="reveal">My latest project, <strong>VariantScope</strong>, predicts whether missense variants are pathogenic or benign from 67,382 quality-filtered ClinVar variants — evaluated honestly on genes the model never saw during training, so the score reflects real generalisation, not memorisation.</p>
       <p class="reveal">I care about reproducible workflows: Conda environments, Nextflow pipelines, and honest reporting of limitations and mistakes alongside results.</p>
-      <div class="now reveal"><span class="dot" aria-hidden="true"></span><p><strong>Currently:</strong> extending VariantScope with ESM2 protein language model embeddings and ablation analysis.</p><a href="https://github.com/MuhammadTahaSultan020/variantscope">Follow the project →</a></div>
+      <div class="now reveal"><span class="dot" aria-hidden="true"></span><p><strong>Currently:</strong> extending VariantScope with ESM2 protein language model embeddings and ablation analysis.</p><a rel="noopener" href="https://github.com/MuhammadTahaSultan020/variantscope">Follow the project →</a></div>
     </section>
 
     <section id="projects" aria-labelledby="projects-h">
@@ -287,52 +141,52 @@ footer a{color:#9fd8de}
       <div class="grid" id="project-grid">
         <article class="card featured reveal" data-cat="ai genomics"><span class="beam" aria-hidden="true"></span>
           <span class="num">/ 01</span><span class="badge">Latest</span>
-          <h3><a href="https://github.com/MuhammadTahaSultan020/variantscope">VariantScope — Cancer Genomics AI</a></h3>
+          <h3><a rel="noopener" href="https://github.com/MuhammadTahaSultan020/variantscope">VariantScope — Cancer Genomics AI</a></h3>
           <p>Leakage-aware prediction of missense variant pathogenicity from 67,382 quality-filtered ClinVar variants (25,726 pathogenic, 41,656 benign) across 7,510 genes. Instead of a flattering random split, the model is tested on genes it never saw in training — and a gene-identity null model exposes how much of the usual score is memorisation.<span class="result">LightGBM AUROC 0.757 gene-disjoint · cancer-gene subset AUROC 0.727, AUPRC 0.832.</span></p>
           <ul class="tags"><li>Cancer genomics</li><li>ClinVar</li><li>LightGBM</li><li>Variant interpretation</li><li>Machine learning</li></ul>
-          <a class="go" href="https://github.com/MuhammadTahaSultan020/variantscope">View repository →</a>
+          <a rel="noopener" class="go" href="https://github.com/MuhammadTahaSultan020/variantscope">View repository →</a>
         </article>
         <article class="card reveal" data-cat="genomics"><span class="beam" aria-hidden="true"></span>
           <span class="num">/ 02</span>
-          <h3><a href="https://github.com/MuhammadTahaSultan020/-Ecoli-variant-calling">E. coli Variant Calling</a></h3>
+          <h3><a rel="noopener" href="https://github.com/MuhammadTahaSultan020/-Ecoli-variant-calling">E. coli Variant Calling</a></h3>
           <p>End-to-end variant-calling pipeline on real <em>E. coli</em> K-12 sequencing data (SRA SRR2584863) with FastQC, fastp, BWA and bcftools, including a haploid-ploidy correction.<span class="result">34,384 variants identified.</span></p>
           <ul class="tags"><li>Variant calling</li><li>BWA</li><li>bcftools</li><li>FastQC</li><li>fastp</li></ul>
-          <a class="go" href="https://github.com/MuhammadTahaSultan020/-Ecoli-variant-calling">View repository →</a>
+          <a rel="noopener" class="go" href="https://github.com/MuhammadTahaSultan020/-Ecoli-variant-calling">View repository →</a>
         </article>
         <article class="card reveal" data-cat="genomics"><span class="beam" aria-hidden="true"></span>
           <span class="num">/ 03</span>
-          <h3><a href="https://github.com/MuhammadTahaSultan020/ecoli-amr-detection">Genomic Detection of Antimicrobial Resistance in E. coli</a></h3>
+          <h3><a rel="noopener" href="https://github.com/MuhammadTahaSultan020/ecoli-amr-detection">Genomic Detection of Antimicrobial Resistance in E. coli</a></h3>
           <p>Assembly-based AMR screening with SPAdes and NCBI AMRFinderPlus, validated on a clean negative control and a published multidrug-resistant clinical isolate.<span class="result">100% concordance with the published resistance profile.</span></p>
           <ul class="tags"><li>AMR</li><li>SPAdes</li><li>AMRFinderPlus</li><li>Bacterial genomics</li></ul>
-          <a class="go" href="https://github.com/MuhammadTahaSultan020/ecoli-amr-detection">View repository →</a>
+          <a rel="noopener" class="go" href="https://github.com/MuhammadTahaSultan020/ecoli-amr-detection">View repository →</a>
         </article>
         <article class="card reveal" data-cat="genomics workflow"><span class="beam" aria-hidden="true"></span>
           <span class="num">/ 04</span>
-          <h3><a href="https://github.com/MuhammadTahaSultan020/ecoli-nextflow-pipeline">E. coli Variant-Calling Pipeline — Nextflow</a></h3>
+          <h3><a rel="noopener" href="https://github.com/MuhammadTahaSultan020/ecoli-nextflow-pipeline">E. coli Variant-Calling Pipeline — Nextflow</a></h3>
           <p>Reproducible Nextflow rebuild of the variant-calling pipeline: dependency-tracked DAG, per-process Conda environments, resumability and parallelism.<span class="result">94.33% mapping rate; results identical to the original pipeline.</span></p>
           <ul class="tags"><li>Nextflow</li><li>Workflow</li><li>Reproducibility</li><li>Genomics</li></ul>
-          <a class="go" href="https://github.com/MuhammadTahaSultan020/ecoli-nextflow-pipeline">View repository →</a>
+          <a rel="noopener" class="go" href="https://github.com/MuhammadTahaSultan020/ecoli-nextflow-pipeline">View repository →</a>
         </article>
         <article class="card reveal" data-cat="ai"><span class="beam" aria-hidden="true"></span>
           <span class="num">/ 05</span>
-          <h3><a href="https://github.com/MuhammadTahaSultan020/ctcf-motif-cnn">CTCF Motif Rediscovery with a CNN</a></h3>
+          <h3><a rel="noopener" href="https://github.com/MuhammadTahaSultan020/ctcf-motif-cnn">CTCF Motif Rediscovery with a CNN</a></h3>
           <p>A convolutional neural network built from scratch — single NumPy neuron to PyTorch model — that rediscovers the CTCF transcription-factor binding motif and is tested on real ENCODE ChIP-seq sites.<span class="result">97.75% accuracy; learned filter matched the motif at 19/19 positions.</span></p>
           <ul class="tags"><li>Deep learning</li><li>CNN</li><li>PyTorch</li><li>Motif discovery</li></ul>
-          <a class="go" href="https://github.com/MuhammadTahaSultan020/ctcf-motif-cnn">View repository →</a>
+          <a rel="noopener" class="go" href="https://github.com/MuhammadTahaSultan020/ctcf-motif-cnn">View repository →</a>
         </article>
         <article class="card reveal" data-cat="ai genomics"><span class="beam" aria-hidden="true"></span>
           <span class="num">/ 06</span>
-          <h3><a href="https://github.com/MuhammadTahaSultan020/heart-tissue-illness-vs-sudden-death">Heart Tissue Gene Expression: Illness vs. Sudden Death</a></h3>
+          <h3><a rel="noopener" href="https://github.com/MuhammadTahaSultan020/heart-tissue-illness-vs-sudden-death">Heart Tissue Gene Expression: Illness vs. Sudden Death</a></h3>
           <p>RNA-seq differential expression (DESeq2) plus machine learning on 942 GTEx human heart-tissue samples, grouped by Hardy Scale, with confound correction.<span class="result">305 significant genes; best classifier ROC-AUC 0.91.</span></p>
           <ul class="tags"><li>RNA-seq</li><li>DESeq2</li><li>Machine learning</li><li>GTEx</li></ul>
-          <a class="go" href="https://github.com/MuhammadTahaSultan020/heart-tissue-illness-vs-sudden-death">View repository →</a>
+          <a rel="noopener" class="go" href="https://github.com/MuhammadTahaSultan020/heart-tissue-illness-vs-sudden-death">View repository →</a>
         </article>
         <article class="card reveal" data-cat="workflow"><span class="beam" aria-hidden="true"></span>
           <span class="num">/ 07</span>
-          <h3><a href="https://github.com/MuhammadTahaSultan020/bioinformatics-linux-practice">Bioinformatics Linux Practice</a></h3>
+          <h3><a rel="noopener" href="https://github.com/MuhammadTahaSultan020/bioinformatics-linux-practice">Bioinformatics Linux Practice</a></h3>
           <p>Hands-on Linux and HPC practice for bioinformatics: Bash scripting, grep/sed/awk text processing, Conda environments, SSH, SLURM job scheduling and Docker BioContainers.</p>
           <ul class="tags"><li>Linux</li><li>Bash</li><li>SLURM</li><li>Docker</li><li>Conda</li></ul>
-          <a class="go" href="https://github.com/MuhammadTahaSultan020/bioinformatics-linux-practice">View repository →</a>
+          <a rel="noopener" class="go" href="https://github.com/MuhammadTahaSultan020/bioinformatics-linux-practice">View repository →</a>
         </article>
       </div>
     </section>
@@ -371,12 +225,12 @@ footer a{color:#9fd8de}
       <p class="kicker reveal">05 · Contact</p>
       <div class="contact-box reveal">
         <h2 id="contact-h">Let’s talk <span class="grad-text">genomics.</span></h2>
-        <p>The best way to reach Muhammad Taha Sultan is through his university email or GitHub.</p>
+        <p>The best way to reach Muhammad Taha Sultan is through his university email (revealed on click, to keep it away from spam harvesters) or GitHub.</p>
         <div class="btn-row">
-          <a class="btn btn-primary magnetic" href="mailto:mtaha.42413020@ncb.qau.edu.pk">mtaha.42413020@ncb.qau.edu.pk</a>
-          <a class="btn btn-ghost magnetic" href="https://github.com/MuhammadTahaSultan020">github.com/MuhammadTahaSultan020</a>
-          <a class="btn btn-ghost magnetic" href="https://www.linkedin.com/in/muhammad-taha-sultan-a680b4331/">LinkedIn</a>
-          <a class="btn btn-ghost magnetic" href="https://orcid.org/0009-0004-8849-6334">ORCID</a>
+          <button class="btn btn-primary magnetic" id="reveal-email" type="button">Show email address</button>
+          <a rel="noopener" class="btn btn-ghost magnetic" href="https://github.com/MuhammadTahaSultan020">github.com/MuhammadTahaSultan020</a>
+          <a rel="noopener" class="btn btn-ghost magnetic" href="https://www.linkedin.com/in/muhammad-taha-sultan-a680b4331/">LinkedIn</a>
+          <a rel="noopener" class="btn btn-ghost magnetic" href="https://orcid.org/0009-0004-8849-6334">ORCID</a>
         </div>
       </div>
     </section>
@@ -386,268 +240,16 @@ footer a{color:#9fd8de}
 <footer>
   <div class="wrap">
     <p>© 2026 Muhammad Taha Sultan · BS Bioinformatics, Quaid-i-Azam University, Islamabad</p>
-    <p><a href="https://github.com/MuhammadTahaSultan020" aria-label="GitHub profile of Muhammad Taha Sultan">GitHub</a> · <a href="mailto:mtaha.42413020@ncb.qau.edu.pk" aria-label="Email Muhammad Taha Sultan">Email</a> · <a href="https://www.linkedin.com/in/muhammad-taha-sultan-a680b4331/" aria-label="LinkedIn profile of Muhammad Taha Sultan">LinkedIn</a> · <a href="https://orcid.org/0009-0004-8849-6334" aria-label="ORCID profile of Muhammad Taha Sultan">ORCID</a></p>
+    <p><a rel="noopener" href="https://github.com/MuhammadTahaSultan020" aria-label="GitHub profile of Muhammad Taha Sultan">GitHub</a> · <a href="#contact" aria-label="Contact Muhammad Taha Sultan">Contact</a> · <a rel="noopener" href="https://www.linkedin.com/in/muhammad-taha-sultan-a680b4331/" aria-label="LinkedIn profile of Muhammad Taha Sultan">LinkedIn</a> · <a rel="noopener" href="https://orcid.org/0009-0004-8849-6334" aria-label="ORCID profile of Muhammad Taha Sultan">ORCID</a></p>
   </div>
 </footer>
 <button id="to-top" type="button" aria-label="Back to top">↑</button>
 
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/motion@10.18.0/dist/motion.min.js"></script>
-<script>
-(function(){
-"use strict";
-var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-var finePointer = window.matchMedia("(pointer: fine)").matches;
-
-/* duplicate marquee track for seamless loop */
-var track = document.getElementById("marquee-track");
-if (track) track.innerHTML += track.innerHTML;
-
-/* spotlight cards */
-if (finePointer) {
-  document.querySelectorAll(".card").forEach(function(card){
-    card.addEventListener("pointermove", function(e){
-      var r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100) + "%");
-      card.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100) + "%");
-    });
-  });
-}
-
-/* magnetic buttons (Motion One if present, else transform fallback) */
-if (finePointer && !reduced) {
-  document.querySelectorAll(".magnetic").forEach(function(btn){
-    btn.addEventListener("pointermove", function(e){
-      var r = btn.getBoundingClientRect();
-      var x = (e.clientX - r.left - r.width / 2) * 0.22;
-      var y = (e.clientY - r.top - r.height / 2) * 0.32;
-      if (window.Motion && Motion.animate) Motion.animate(btn, {x: x, y: y}, {duration: 0.35, easing: "ease-out"});
-      else btn.style.transform = "translate(" + x + "px," + y + "px)";
-    });
-    btn.addEventListener("pointerleave", function(){
-      if (window.Motion && Motion.animate) Motion.animate(btn, {x: 0, y: 0}, {duration: 0.5, easing: [0.22, 1.4, 0.36, 1]});
-      else btn.style.transform = "";
-    });
-  });
-}
-
-/* GSAP entrance + scroll reveals + counters */
-function initGsap(){
-  if (!window.gsap) return;
-  if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
-  if (reduced) return;
-  gsap.from(".hero-anim", {y: 44, opacity: 0, duration: 1.05, stagger: 0.13, ease: "power3.out", delay: 0.15});
-  if (window.ScrollTrigger) {
-    gsap.utils.toArray(".reveal").forEach(function(el){
-      gsap.from(el, {y: 40, opacity: 0, duration: 0.9, ease: "power3.out",
-        scrollTrigger: {trigger: el, start: "top 88%", once: true}});
-    });
-  }
-  document.querySelectorAll(".count").forEach(function(el){
-    var target = parseFloat(el.dataset.count), dec = parseInt(el.dataset.decimals || "0", 10);
-    var obj = {v: 0};
-    gsap.to(obj, {v: target, duration: 2, ease: "power2.out",
-      scrollTrigger: window.ScrollTrigger ? {trigger: el, start: "top 92%", once: true} : undefined,
-      onUpdate: function(){
-        el.textContent = dec ? obj.v.toFixed(dec)
-          : Math.round(obj.v).toLocaleString("en-US");
-      },
-      onComplete: function(){
-        el.textContent = dec ? target.toFixed(dec) : target.toLocaleString("en-US");
-      }});
-  });
-}
-
-/* Three.js DNA double helix */
-function initHelix(){
-  var canvas = document.getElementById("helix-canvas");
-  if (!canvas || !window.THREE) return;
-  var renderer;
-  try { renderer = new THREE.WebGLRenderer({canvas: canvas, alpha: true, antialias: true}); }
-  catch(e){ return; }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
-  var scene = new THREE.Scene();
-  var camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100);
-  camera.position.set(0, 0, 13);
-
-  var group = new THREE.Group();
-  scene.add(group);
-  var N = 90, turns = 3.2, height = 15, radius = 1.55;
-  var colors = [0x2dd4bf, 0x38bdf8, 0xa78bfa, 0xfb923c];
-  var sphereGeo = new THREE.SphereGeometry(0.085, 12, 12);
-  var mats = colors.map(function(c){
-    return new THREE.MeshBasicMaterial({color: c, transparent: true, opacity: 0.95});
-  });
-  var rungMat = new THREE.LineBasicMaterial({color: 0x7dd3fc, transparent: true, opacity: 0.28});
-  var strandPts = [[], []];
-  for (var i = 0; i < N; i++){
-    var t = i / (N - 1), ang = t * turns * Math.PI * 2, y = (t - 0.5) * height;
-    for (var s = 0; s < 2; s++){
-      var a = ang + s * Math.PI;
-      var p = new THREE.Vector3(Math.cos(a) * radius, y, Math.sin(a) * radius);
-      strandPts[s].push(p);
-      var m = new THREE.Mesh(sphereGeo, mats[(i + s * 2) % 4]);
-      m.position.copy(p);
-      group.add(m);
-    }
-    if (i % 3 === 0){
-      var g = new THREE.BufferGeometry().setFromPoints([strandPts[0][i], strandPts[1][i]]);
-      group.add(new THREE.Line(g, rungMat));
-    }
-  }
-  [0x2dd4bf, 0xfb923c].forEach(function(c, s){
-    var curve = new THREE.CatmullRomCurve3(strandPts[s]);
-    var tube = new THREE.Mesh(
-      new THREE.TubeGeometry(curve, 220, 0.028, 6, false),
-      new THREE.MeshBasicMaterial({color: c, transparent: true, opacity: 0.55}));
-    group.add(tube);
-  });
-  /* ambient particles */
-  var pGeo = new THREE.BufferGeometry(), pCount = 420, pos = new Float32Array(pCount * 3);
-  for (var j = 0; j < pCount; j++){
-    pos[j*3] = (Math.random() - 0.5) * 26;
-    pos[j*3+1] = (Math.random() - 0.5) * 16;
-    pos[j*3+2] = (Math.random() - 0.5) * 10 - 3;
-  }
-  pGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-  var particles = new THREE.Points(pGeo, new THREE.PointsMaterial({
-    color: 0x93c5fd, size: 0.045, transparent: true, opacity: 0.65}));
-  scene.add(particles);
-
-  var mouseX = 0, mouseY = 0;
-  if (finePointer) window.addEventListener("pointermove", function(e){
-    mouseX = (e.clientX / window.innerWidth - 0.5);
-    mouseY = (e.clientY / window.innerHeight - 0.5);
-  }, {passive: true});
-
-  function resize(){
-    var w = canvas.clientWidth, h = canvas.clientHeight;
-    if (!w || !h) return;
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-    group.position.x = w > 900 ? 3.4 : 0;
-    group.position.y = w > 900 ? 0 : 2.6;
-    var sc = w > 900 ? 1 : 0.72;
-    group.scale.set(sc, sc, sc);
-  }
-  resize();
-  window.addEventListener("resize", resize);
-
-  var visible = true;
-  if ("IntersectionObserver" in window){
-    new IntersectionObserver(function(en){ visible = en[0].isIntersecting; })
-      .observe(canvas);
-  }
-  var clock = new THREE.Clock();
-  (function loop(){
-    requestAnimationFrame(loop);
-    if (!visible || document.hidden) return;
-    var t = clock.getElapsedTime();
-    if (!reduced){
-      group.rotation.y = t * 0.32;
-      group.rotation.z = Math.sin(t * 0.25) * 0.06;
-      particles.rotation.y = t * 0.02;
-      camera.position.x += ((mouseX * 1.6) - camera.position.x) * 0.04;
-      camera.position.y += ((-mouseY * 1.1) - camera.position.y) * 0.04;
-      camera.lookAt(0, 0, 0);
-    }
-    renderer.render(scene, camera);
-  })();
-}
-
-/* p5.js floating nucleotide letters */
-function initP5(){
-  var holder = document.getElementById("p5-holder");
-  if (!holder || !window.p5) return;
-  var started = false;
-  function start(){
-    if (started) return; started = true;
-    new p5(function(p){
-      var letters = [], bases = "ATGC", cols = ["#2dd4bf", "#38bdf8", "#a78bfa", "#fb923c"];
-      function make(){
-        letters = [];
-        var n = Math.min(90, Math.floor(p.width / 16));
-        for (var i = 0; i < n; i++) letters.push({
-          x: p.random(p.width), y: p.random(p.height),
-          vx: p.random(-0.25, 0.25), vy: p.random(-0.35, -0.08),
-          ch: bases[Math.floor(p.random(4))],
-          c: cols[Math.floor(p.random(4))],
-          s: p.random(13, 30), a: p.random(50, 150)
-        });
-      }
-      p.setup = function(){
-        var c = p.createCanvas(holder.clientWidth, holder.clientHeight);
-        c.parent(holder);
-        p.textFont("JetBrains Mono, monospace");
-        p.textAlign(p.CENTER, p.CENTER);
-        make();
-        if (reduced) { p.draw(); p.noLoop(); }
-      };
-      p.windowResized = function(){
-        p.resizeCanvas(holder.clientWidth, holder.clientHeight); make();
-      };
-      p.draw = function(){
-        p.clear();
-        var mx = p.mouseX, my = p.mouseY;
-        letters.forEach(function(L){
-          var dx = L.x - mx, dy = L.y - my, d2 = dx*dx + dy*dy;
-          if (d2 < 130*130 && d2 > 1){
-            var d = Math.sqrt(d2), f = (130 - d) / 130 * 1.6;
-            L.x += dx / d * f; L.y += dy / d * f;
-          }
-          L.x += L.vx; L.y += L.vy;
-          if (L.y < -24) { L.y = p.height + 24; L.x = p.random(p.width); }
-          if (L.x < -24) L.x = p.width + 24;
-          if (L.x > p.width + 24) L.x = -24;
-          var col = p.color(L.c); col.setAlpha(L.a);
-          p.fill(col); p.noStroke(); p.textSize(L.s);
-          p.text(L.ch, L.x, L.y);
-        });
-      };
-    });
-  }
-  if ("IntersectionObserver" in window){
-    var io = new IntersectionObserver(function(en){
-      if (en[0].isIntersecting){ start(); io.disconnect(); }
-    }, {rootMargin: "240px"});
-    io.observe(holder);
-  } else start();
-}
-
-/* project filters */
-document.querySelectorAll(".filters button").forEach(function(btn){
-  btn.addEventListener("click", function(){
-    document.querySelectorAll(".filters button").forEach(function(b){
-      b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-    });
-    var f = btn.dataset.filter;
-    document.querySelectorAll("#project-grid .card").forEach(function(card){
-      card.hidden = f !== "all" && (card.dataset.cat || "").split(" ").indexOf(f) === -1;
-    });
-  });
-});
-
-/* back to top */
-var toTop = document.getElementById("to-top");
-if (toTop) {
-  window.addEventListener("scroll", function(){
-    toTop.classList.toggle("show", window.scrollY > 700);
-  }, {passive: true});
-  toTop.addEventListener("click", function(){
-    window.scrollTo({top: 0, behavior: reduced ? "auto" : "smooth"});
-  });
-}
-
-window.addEventListener("load", function(){
-  initGsap();
-  initHelix();
-  initP5();
-});
-})();
-</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js" integrity="sha384-6Twx1hAeKnwfOYJAHtYeJETRiGD5pRPkjjh0pVbG1QoesncjOpw5e75Y1kOkXeRI" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/motion@10.18.0/dist/motion.min.js" integrity="sha384-Yqz+BqPRR4A0raMrkHbKigm/8NYHfFXmYdcEoZ5qhPPjpYxIFfDxEuHMdTIoZ+c5" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script defer src="/main.js?v=1"></script>
 </body>
 </html>
