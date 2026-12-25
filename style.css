@@ -144,3 +144,24 @@ footer a{color:#9fd8de}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
 }
+/* VariantScope live demo */
+.demo-box{border:1px solid rgba(45,212,191,.45);border-radius:24px;padding:2rem clamp(1.1rem,4vw,2.4rem);margin-top:2rem;background:radial-gradient(700px 320px at 15% 0%,rgba(45,212,191,.14),transparent 65%),var(--panel)}
+.demo-box h2{margin-top:0}
+.demo-form{display:flex;flex-wrap:wrap;gap:.9rem;align-items:end;margin-top:1.4rem}
+.demo-form label{display:flex;flex-direction:column;gap:.35rem;font-weight:600;font-size:.92rem;color:var(--muted)}
+.demo-form input{font:inherit;color:var(--ink);background:rgba(5,8,16,.7);border:1px solid var(--line);border-radius:12px;padding:.7rem .9rem;min-width:min(180px,70vw)}
+.demo-form input:focus{outline:2px solid var(--teal);outline-offset:2px}
+.demo-examples{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.1rem;align-items:center}
+.demo-examples span{color:var(--muted);font-size:.92rem}
+.demo-examples button{cursor:pointer;border:1px solid var(--line);background:rgba(5,8,16,.55);color:var(--ink);font:inherit;font-size:.9rem;padding:.4rem .9rem;border-radius:999px}
+.demo-examples button:hover{border-color:var(--teal)}
+#demo-status{color:var(--muted);min-height:1.5em;margin-top:1rem}
+.demo-result{margin-top:1.4rem;border-top:1px solid var(--line);padding-top:1.4rem}
+.demo-result h3{margin:.2rem 0 .6rem;font-family:"JetBrains Mono",monospace}
+.res-row{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center}
+#res-prob{font-family:"Space Grotesk",sans-serif;font-size:3rem;font-weight:700;line-height:1}
+#res-band{font-weight:700;color:var(--teal);font-size:1.1rem}
+.res-bar{height:12px;border-radius:999px;background:rgba(255,255,255,.09);overflow:hidden;margin-top:1rem}
+#res-bar-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--teal),var(--cyan),var(--violet),var(--orange));transition:width .8s ease}
+#res-explain{color:var(--muted)}
+.demo-note{color:var(--muted);font-size:.92rem}
