@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=4">
+<link rel="stylesheet" href="/style.css?v=7">
 </head>
 <body>
 <nav aria-label="Page sections"><div class="wrap">
@@ -44,7 +44,7 @@
   <section aria-labelledby="vs-h" style="padding-top:8rem">
     <p class="kicker">Project · Cancer Genomics AI</p>
     <h1 id="vs-h" style="font-size:clamp(2.6rem,7vw,4.6rem)">Variant<span class="grad-text">Scope</span></h1>
-    <p class="sec-lead">Leakage-aware prediction of missense variant pathogenicity, by <strong>Muhammad Taha Sultan</strong>, BS Bioinformatics student at Quaid-i-Azam University, Islamabad.</p>
+    <p class="sec-lead">I built VariantScope to predict missense variant pathogenicity honestly — tested on genes the model never saw in training. <strong>Muhammad Taha Sultan</strong>, BS Bioinformatics, Quaid-i-Azam University, Islamabad.</p>
     <div class="stats" style="margin-top:2rem">
       <div class="stat"><b>66,133</b><span>WT-validated ClinVar missense variants used for modelling (of 67,382 quality-filtered)</span></div>
       <div class="stat"><b>7,422</b><span>genes represented in the modelled dataset</span></div>
@@ -56,7 +56,7 @@
   <section class="demo-box" aria-labelledby="demo-h">
     <p class="kicker">Live demo · runs in your browser</p>
     <h2 id="demo-h">Try VariantScope</h2>
-    <p class="sec-lead">Enter a gene and a missense protein change. The ESM2 protein language model and the classifier run <strong>entirely in your browser</strong> (ONNX Runtime Web) — your variant never leaves this page. First run downloads about 10 MB of model files, cached afterwards.</p>
+    <p class="sec-lead">Enter a gene and a missense protein change to get a calibrated pathogenicity probability. The prediction runs privately in your browser.</p>
     <form class="demo-form" id="demo-form">
       <label>Gene symbol
         <input id="gene" name="gene" type="text" placeholder="TP53" autocomplete="off" required>
@@ -81,7 +81,7 @@
       <div class="res-bar" aria-hidden="true"><div id="res-bar-fill"></div></div>
       <p id="res-explain"></p>
     </div>
-    <p class="demo-note"><strong>Research only.</strong> VariantScope is a student research model, not a clinical tool. Predictions are calibrated probabilities from a model evaluated gene-disjoint (AUROC 0.896); they are not a diagnosis and must not guide medical decisions. Example variants above were in the training data; performance on truly novel genes is what the gene-disjoint evaluation measures. Sequences for 58 cancer genes are bundled; other genes are fetched from UniProt by symbol only.</p>
+    <p class="demo-note"><strong>Research only.</strong> VariantScope is a research model, not a clinical tool — its predictions are not a diagnosis and must not guide medical decisions. The example variants were in the training data; the gene-disjoint AUROC of 0.896 is the honest estimate for novel genes.</p>
   </section>
   <section aria-labelledby="why-h">
     <h2 id="why-h">Why gene-disjoint evaluation?</h2>
@@ -100,6 +100,6 @@
   <p>© 2026 Muhammad Taha Sultan · BS Bioinformatics, Quaid-i-Azam University, Islamabad</p>
   <p><a href="/">Home</a> · <a rel="noopener" href="https://github.com/MuhammadTahaSultan020">GitHub</a> · <a rel="noopener" href="https://orcid.org/0009-0004-8849-6334">ORCID</a></p>
 </div></footer>
-<script src="/variantscope/demo.js?v=1" defer></script>
+<script src="/variantscope/demo.js?v=2" defer></script>
 </body>
 </html>
