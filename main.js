@@ -14,7 +14,31 @@ if (finePointer) {
       var r = card.getBoundingClientRect();
       card.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100) + "%");
       card.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100) + "%");
+      if (!reduced) {
+        var rx = ((e.clientY - r.top) / r.height - 0.5) * -7;
+        var ry = ((e.clientX - r.left) / r.width - 0.5) * 9;
+        card.style.transform = "rotateX(" + rx + "deg) rotateY(" + ry + "deg) translateY(-4px)";
+      }
     });
+    card.addEventListener("pointerleave", function(){ card.style.transform = ""; });
+  });
+}
+
+/* restrained cursor ring */
+if (finePointer && !reduced) {
+  var ring = document.createElement("div");
+  ring.className = "cursor-ring"; ring.setAttribute("aria-hidden", "true");
+  document.body.appendChild(ring);
+  var ringX = -100, ringY = -100, curX = -100, curY = -100;
+  window.addEventListener("pointermove", function(e){ curX = e.clientX; curY = e.clientY; }, {passive: true});
+  (function ringLoop(){
+    requestAnimationFrame(ringLoop);
+    ringX += (curX - ringX) * 0.16; ringY += (curY - ringY) * 0.16;
+    ring.style.left = ringX + "px"; ring.style.top = ringY + "px";
+  })();
+  document.querySelectorAll("a, button, input").forEach(function(el){
+    el.addEventListener("pointerenter", function(){ ring.classList.add("grow"); });
+    el.addEventListener("pointerleave", function(){ ring.classList.remove("grow"); });
   });
 }
 
@@ -74,15 +98,20 @@ function initHelix(){
   var camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100);
   camera.position.set(0, 0, 13);
 
+  scene.fog = new THREE.Fog(0xf3eee3, 11, 24);
   var group = new THREE.Group();
   scene.add(group);
+  scene.add(new THREE.AmbientLight(0xfff4e0, 0.75));
+  var key = new THREE.DirectionalLight(0xffffff, 1.15); key.position.set(5, 7, 8); scene.add(key);
+  var rim = new THREE.PointLight(0xe4572e, 1.4, 30); rim.position.set(-7, -4, 5); scene.add(rim);
+  var fill = new THREE.PointLight(0x0f766e, 1.1, 30); fill.position.set(7, -6, 4); scene.add(fill);
   var N = 90, turns = 3.2, height = 15, radius = 1.55;
-  var colors = [0x2dd4bf, 0x38bdf8, 0xa78bfa, 0xfb923c];
-  var sphereGeo = new THREE.SphereGeometry(0.085, 12, 12);
+  var colors = [0x0b5f56, 0xe4572e, 0x17150f, 0xd99a2b];
+  var sphereGeo = new THREE.SphereGeometry(0.115, 20, 20);
   var mats = colors.map(function(c){
-    return new THREE.MeshBasicMaterial({color: c, transparent: true, opacity: 0.95});
+    return new THREE.MeshStandardMaterial({color: c, roughness: 0.32, metalness: 0.12});
   });
-  var rungMat = new THREE.LineBasicMaterial({color: 0x7dd3fc, transparent: true, opacity: 0.28});
+  var rungMat = new THREE.LineBasicMaterial({color: 0x17150f, transparent: true, opacity: 0.35});
   var strandPts = [[], []];
   for (var i = 0; i < N; i++){
     var t = i / (N - 1), ang = t * turns * Math.PI * 2, y = (t - 0.5) * height;
@@ -99,11 +128,11 @@ function initHelix(){
       group.add(new THREE.Line(g, rungMat));
     }
   }
-  [0x2dd4bf, 0xfb923c].forEach(function(c, s){
+  [0x0b5f56, 0xbc3f12].forEach(function(c, s){
     var curve = new THREE.CatmullRomCurve3(strandPts[s]);
     var tube = new THREE.Mesh(
-      new THREE.TubeGeometry(curve, 220, 0.028, 6, false),
-      new THREE.MeshBasicMaterial({color: c, transparent: true, opacity: 0.55}));
+      new THREE.TubeGeometry(curve, 220, 0.045, 8, false),
+      new THREE.MeshStandardMaterial({color: c, roughness: 0.4, metalness: 0.1}));
     group.add(tube);
   });
   /* ambient particles */
@@ -115,7 +144,7 @@ function initHelix(){
   }
   pGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
   var particles = new THREE.Points(pGeo, new THREE.PointsMaterial({
-    color: 0x93c5fd, size: 0.045, transparent: true, opacity: 0.65}));
+    color: 0x57503f, size: 0.05, transparent: true, opacity: 0.5}));
   scene.add(particles);
 
   var mouseX = 0, mouseY = 0;
@@ -149,12 +178,17 @@ function initHelix(){
     if (!visible || document.hidden) return;
     var t = clock.getElapsedTime();
     if (!reduced){
-      group.rotation.y = t * 0.32;
-      group.rotation.z = Math.sin(t * 0.25) * 0.06;
+      var sp = Math.min(1, Math.max(0, window.scrollY / Math.max(1, window.innerHeight)));
+      group.rotation.y = t * 0.3 + sp * 2.4;
+      group.rotation.z = Math.sin(t * 0.25) * 0.06 + sp * 0.35;
+      group.position.y = (canvas.clientWidth > 900 ? 0 : 2.6) + sp * 2.2;
       particles.rotation.y = t * 0.02;
-      camera.position.x += ((mouseX * 1.6) - camera.position.x) * 0.04;
-      camera.position.y += ((-mouseY * 1.1) - camera.position.y) * 0.04;
+      camera.position.z = 13 - sp * 2.6;
+      camera.position.x += ((mouseX * 1.9) - camera.position.x) * 0.04;
+      camera.position.y += ((-mouseY * 1.3) - camera.position.y) * 0.04;
       camera.lookAt(0, 0, 0);
+      rim.position.x = Math.sin(t * 0.7) * 8;
+      fill.position.y = Math.cos(t * 0.55) * 6;
     }
     renderer.render(scene, camera);
   })();
@@ -168,7 +202,7 @@ function initP5(){
   function start(){
     if (started) return; started = true;
     new p5(function(p){
-      var letters = [], bases = "ATGC", cols = ["#2dd4bf", "#38bdf8", "#a78bfa", "#fb923c"];
+      var letters = [], bases = "ATGC", cols = ["#5ec8b8", "#e4572e", "#f3eee3", "#d99a2b"];
       function make(){
         letters = [];
         var n = Math.min(90, Math.floor(p.width / 16));
