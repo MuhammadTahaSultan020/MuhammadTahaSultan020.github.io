@@ -221,7 +221,7 @@ document.addEventListener("DOMContentLoaded", () => {
         r.logOdds.toFixed(2) + " (more negative = mutant less compatible with evolutionary context); " +
         "BLOSUM62 " + r.blosum + ", Grantham distance " + r.grantham + ".";
       resultEl.hidden = false;
-      status("Done — inference ran entirely in your browser.");
+      status("");
     } catch (err) {
       status("Error: " + err.message);
     } finally { btn.disabled = false; }
