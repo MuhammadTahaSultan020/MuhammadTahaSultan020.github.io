@@ -136,7 +136,7 @@ h2{font-size:clamp(2.1rem,5vw,3.4rem);margin:0 0 1.1rem;letter-spacing:-.02em}
 .card.featured .tags{color:var(--dark-muted)}
 .card.featured .go{color:var(--dark-ink)}
 @media(min-width:860px){.card.featured{grid-column:span 2}}
-.badge{display:inline-block;margin-left:.7rem;vertical-align:middle;font-family:var(--mono);font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#ffffff;background:var(--orange);padding:.2rem .6rem;transform:rotate(-2deg)}
+.badge{display:inline-block;align-self:flex-start;width:fit-content;margin-left:.7rem;vertical-align:middle;font-family:var(--mono);font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#ffffff;background:var(--orange);padding:.2rem .6rem;transform:rotate(-2deg)}
 .card[hidden]{display:none}
 
 /* p5 sequence band — the one dark interlude */
