@@ -66,9 +66,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Archivo:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=8">
+<link rel="stylesheet" href="/style.css?v=9">
 </head>
 <body>
+<div class="scroll-progress" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to main content</a>
 <nav aria-label="Page sections">
   <div class="wrap">
@@ -103,7 +104,7 @@
     <div class="btn-row hero-anim">
       <a rel="noopener" class="btn btn-primary magnetic" href="https://github.com/MuhammadTahaSultan020" aria-label="GitHub profile of Muhammad Taha Sultan">View GitHub profile</a>
       <a class="btn btn-ghost magnetic" href="#projects">Explore projects</a>
-      <a class="btn btn-ghost magnetic" href="/variantscope.html">VariantScope — live demo</a>
+      <a class="btn btn-ghost magnetic" href="/variantscope.html" data-cursor="TRY">VariantScope — live demo</a>
     </div>
     </div>
     </div>
@@ -133,6 +134,10 @@
       <p class="reveal">My latest project, <strong>VariantScope</strong>, predicts whether missense variants are pathogenic or benign from 66,133 wild-type-validated ClinVar variants with ESM2 protein language model embeddings — evaluated honestly on genes the model never saw during training, so the score reflects real generalisation, not memorisation.</p>
       <p class="reveal">I care about reproducible workflows: Conda environments, Nextflow pipelines, and honest reporting of limitations and mistakes alongside results.</p>
       <div class="now reveal"><span class="dot" aria-hidden="true"></span><p><strong>Currently:</strong> VariantScope, my cancer genomics AI model — try the live demo.</p><a href="/variantscope.html">Try the live demo →</a></div>
+      <div class="terminal reveal" aria-label="Example genomics pipeline commands">
+        <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>taha@qau: ~/genomics</span></div>
+        <pre class="term-body" id="term-body" aria-hidden="true"></pre>
+      </div>
     </section>
 
     <section id="projects" aria-labelledby="projects-h">
@@ -253,6 +258,6 @@
 </footer>
 <button id="to-top" type="button" aria-label="Back to top">↑</button>
 
-<script defer src="/main.js?v=5"></script>
+<script defer src="/main.js?v=6"></script>
 </body>
 </html>
