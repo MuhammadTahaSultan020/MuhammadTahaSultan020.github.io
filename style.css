@@ -68,7 +68,7 @@ h1{font-size:clamp(3.1rem,9.5vw,7rem);margin:.9rem 0 .6rem;letter-spacing:-.025e
 .base-legend{display:flex;gap:1.1rem;margin:.1rem .35rem .7rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;color:var(--muted)}
 .base-legend span{display:inline-flex;align-items:center;gap:.4rem}
 .base-legend i{width:9px;height:9px;border-radius:50%;display:inline-block}
-.seq-strip{font-family:var(--mono);font-size:.8rem;letter-spacing:.5em;color:var(--teal);margin:.7rem .35rem .8rem;white-space:nowrap;overflow:hidden}
+.seq-strip{font-family:var(--mono);font-size:.72rem;letter-spacing:.28em;color:var(--teal);margin:.7rem .35rem .8rem;white-space:nowrap;overflow:hidden}
 @media(max-width:860px){
   .hero-grid{grid-template-columns:1fr;gap:2.4rem}
   .hero-figure{justify-self:center;width:min(330px,88vw)}
@@ -81,7 +81,7 @@ h1{font-size:clamp(3.1rem,9.5vw,7rem);margin:.9rem 0 .6rem;letter-spacing:-.025e
 .stat:first-child{border-left:none}
 .stat b{display:block;font-family:var(--serif);font-size:2.6rem;font-weight:600;line-height:1;color:var(--ink)}
 .stat:nth-child(2) b,.stat:nth-child(4) b{color:var(--orange)}
-.stat span{display:block;margin-top:.55rem;color:var(--muted);font-size:.9rem}
+.stat>span{display:block;margin-top:.55rem;color:var(--muted);font-size:.9rem}
 @media(max-width:640px){.stat{border-left:none;border-top:1px solid var(--hair)}.stat:first-child{border-top:none}}
 
 /* marquee — ticker tape between rules */
