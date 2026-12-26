@@ -321,7 +321,8 @@ function initHelix(){
   resize();
   window.addEventListener("resize", resize);
 
-  var visible = true, rafId = 0;
+  var visible = true, rafId = 0, burst = 0, extraRot = 0;
+  window.__helixBurst = function(){ burst = 1; kick(); };
   var clock = new THREE.Clock();
   function loop(){
     rafId = 0;
@@ -331,7 +332,8 @@ function initHelix(){
       mouseX += (mouseTX - mouseX) * 0.045;
       mouseY += (mouseTY - mouseY) * 0.045;
       var sp = Math.min(1, Math.max(0, window.scrollY / Math.max(1, window.innerHeight)));
-      group.rotation.y = t * 0.32 + sp * 2.6 + mouseX * 0.55;
+      burst *= 0.965; extraRot += burst * 0.22;
+      group.rotation.y = t * 0.32 + sp * 2.6 + mouseX * 0.55 + extraRot;
       group.rotation.x = Math.sin(t * 0.22) * 0.05 + mouseY * 0.18;
       group.rotation.z = Math.sin(t * 0.25) * 0.055 + sp * 0.32;
       group.position.y = (canvas.clientWidth > 900 ? 0 : 2.9) + sp * 2.4 + Math.sin(t * 0.6) * 0.14;
@@ -444,6 +446,124 @@ if (toTop) {
     window.scrollTo({top: 0, behavior: reduced ? "auto" : "smooth"});
   });
 }
+
+
+/* insane pass: scramble headings, DNA strip, nav spy, terminal, easter egg */
+(function(){
+  var bases="ATGC";
+  if(!reduced){
+    document.querySelectorAll(".eyebrow,.kicker").forEach(function(el){
+      var final=el.textContent, started=false;
+      function scramble(){
+        if(started) return; started=true;
+        var frame=0, total=22;
+        (function tick(){
+          frame++;
+          el.textContent=final.split("").map(function(ch,i){
+            if(ch===" "||ch==="·"||ch==="—") return ch;
+            return (i/final.length < frame/total) ? ch : bases[Math.floor(Math.random()*4)];
+          }).join("");
+          if(frame<total) setTimeout(tick,28); else el.textContent=final;
+        })();
+      }
+      if("IntersectionObserver" in window){
+        var o=new IntersectionObserver(function(en){if(en[0].isIntersecting){scramble();o.disconnect();}},{threshold:.6});
+        o.observe(el);
+      } else scramble();
+    });
+  }
+  var strip=document.querySelector(".seq-strip");
+  if(strip){
+    var seq=strip.textContent.trim(), comp={A:"T",T:"A",G:"C",C:"G"};
+    strip.textContent="";
+    seq.split("").forEach(function(ch){
+      var s=document.createElement("span"); s.textContent=ch; s.dataset.base=ch; strip.appendChild(s);
+    });
+    if(finePointer){
+      strip.addEventListener("pointerover",function(e){
+        var t=e.target; if(!t.dataset||!t.dataset.base) return;
+        strip.querySelectorAll("span").forEach(function(s){
+          s.classList.toggle("pair", s===t||s.dataset.base===comp[t.dataset.base]);
+        });
+      });
+      strip.addEventListener("pointerleave",function(){
+        strip.querySelectorAll("span.pair").forEach(function(s){s.classList.remove("pair");});
+      });
+    }
+  }
+  var navLinks={};
+  document.querySelectorAll("nav ul a").forEach(function(a){ navLinks[a.getAttribute("href").slice(1)]=a; });
+  if("IntersectionObserver" in window){
+    var spy=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          Object.values(navLinks).forEach(function(a){a.classList.remove("active");});
+          var a=navLinks[en.target.id]; if(a) a.classList.add("active");
+        }
+      });
+    },{rootMargin:"-38% 0px -55% 0px"});
+    ["about","projects","skills","education","contact"].forEach(function(id){
+      var s=document.getElementById(id); if(s) spy.observe(s);
+    });
+  }
+  var term=document.getElementById("term-body");
+  if(term){
+    var lines=[
+      ["$ ","nextflow run main.nf --reads 'SRR*.fastq.gz'"],
+      ["","  ✓ FastQC · fastp · BWA-MEM · bcftools call"],
+      ["$ ","amrfinder -n assembly.fasta --plus"],
+      ["","  ✓ resistance genes screened · 100% concordance"],
+      ["$ ","python variantscope/predict.py TP53 p.Arg248Gln"],
+      ["","  → pathogenic probability 0.94 · AUROC 0.896 gene-disjoint"]
+    ];
+    function render(upto,partial){
+      var html="";
+      for(var i=0;i<upto;i++) html+='<span class="'+(lines[i][0]?"prompt":"out")+'">'+lines[i][0]+lines[i][1]+"</span>\n";
+      if(partial!==null&&upto<lines.length) html+='<span class="prompt">'+lines[upto][0]+partial+'</span>';
+      term.innerHTML=html+'<span class="caret"></span>';
+    }
+    if(reduced){ render(lines.length,null); }
+    else{
+      var played=false;
+      var play=function(){
+        if(played) return; played=true;
+        var li=0,ci=0;
+        (function type(){
+          if(document.hidden){ setTimeout(type,400); return; }
+          if(li>=lines.length){ render(lines.length,null); return; }
+          if(!lines[li][0]){ li++; render(li,null); setTimeout(type,420); return; }
+          ci++;
+          render(li,lines[li][1].slice(0,ci));
+          if(ci>=lines[li][1].length){ li++; ci=0; setTimeout(type,300); }
+          else setTimeout(type,26+Math.random()*34);
+        })();
+      };
+      if("IntersectionObserver" in window){
+        var to=new IntersectionObserver(function(en){if(en[0].isIntersecting){play();to.disconnect();}},{threshold:.35});
+        to.observe(term);
+      } else play();
+    }
+  }
+  var ring=document.querySelector(".cursor-ring");
+  if(ring){
+    var lab=document.createElement("span"); lab.className="cursor-label"; ring.appendChild(lab);
+    document.querySelectorAll("[data-cursor]").forEach(function(el){
+      el.addEventListener("pointerenter",function(){ lab.textContent=el.dataset.cursor; ring.classList.add("labelled"); });
+      el.addEventListener("pointerleave",function(){ ring.classList.remove("labelled"); });
+    });
+  }
+  var typed="";
+  window.addEventListener("keydown",function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey||e.key.length!==1) return;
+    typed=(typed+e.key.toUpperCase()).slice(-3);
+    if(typed==="DNA"&&window.__helixBurst) window.__helixBurst();
+  });
+  var hero=document.querySelector("header.hero");
+  if(hero&&!reduced) hero.addEventListener("click",function(e){
+    if(e.target.closest("a,button,figure")||!window.__helixBurst) return;
+    window.__helixBurst();
+  });
+})();
 
 initReveals();
 initBand();
