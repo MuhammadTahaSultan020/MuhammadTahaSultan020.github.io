@@ -151,7 +151,7 @@ h2{font-size:clamp(2.1rem,5vw,3.4rem);margin:0 0 1.1rem;letter-spacing:-.02em}
 .skill-group:last-child{border-bottom:1px solid var(--hair)}
 .skill-group h3{margin:0;font-family:var(--mono);font-size:.86rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding-top:.3rem}
 .skills{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.45rem;margin:0}
-.skills li{border:1.5px solid var(--line);font-weight:600;font-size:.92rem;padding:.35rem .9rem;background:transparent;transition:background .18s,color .18s,transform .18s}
+.skills li{border:1.5px solid var(--line);font-weight:600;font-size:.92rem;padding:0;background:transparent;transition:background .18s,color .18s,transform .18s}
 .skills li:hover{background:var(--teal);border-color:var(--teal);color:#f2fbf8;transform:translateY(-2px)}
 @media(max-width:640px){.skill-group{grid-template-columns:1fr}}
 
@@ -272,7 +272,7 @@ nav ul a.active{color:var(--orange);box-shadow:inset 0 -3px 0 var(--orange)}
 /* tools reference — clickable tags/skills into learning.html anchors */
 .tags a,.skills a,.path-skills a{color:inherit;text-decoration:none}
 .tags a:hover,.path-skills a:hover{color:var(--orange);text-decoration:underline;text-underline-offset:3px}
-.skills li a{display:block}
+.skills li a{display:block;padding:.35rem .9rem;cursor:pointer}
 .tags a:focus-visible,.skills a:focus-visible,.path-skills a:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
 .tool-index{margin-top:1.6rem}
 .tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:1.4rem;margin-top:2.2rem}
