@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning Bioinformatics, Genomics &amp; AI — Guide by Muhammad Taha Sultan</title>
+<meta name="description" content="A curated learning guide to bioinformatics, genomics, AI and machine learning: Linux and HPC practice, primary databases, variant calling, AMR, Nextflow, RNA-seq, motifs and protein language models, mapped to open-source projects by Muhammad Taha Sultan, Quaid-i-Azam University.">
+<meta name="theme-color" content="#f6f9fb">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="author" content="Muhammad Taha Sultan">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://muhammadtahasultan020.github.io/learning.html">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Learning Bioinformatics, Genomics &amp; AI — Muhammad Taha Sultan">
+<meta property="og:description" content="Curated guide: Linux/HPC practice, genomics databases, variant calling, AMR, Nextflow, RNA-seq, motifs, ML and protein language models — mapped to real open-source projects.">
+<meta property="og:url" content="https://muhammadtahasultan020.github.io/learning.html">
+<meta property="og:site_name" content="Muhammad Taha Sultan">
+<meta property="og:image" content="https://muhammadtahasultan020.github.io/og-image.jpg?v=4">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Muhammad Taha Sultan, BS Bioinformatics student at Quaid-i-Azam University">
+<meta property="og:locale" content="en_PK">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Learning Bioinformatics, Genomics &amp; AI — Muhammad Taha Sultan">
+<meta name="twitter:description" content="Curated guide to bioinformatics, genomics, AI and ML resources, mapped to real open-source projects.">
+<meta name="twitter:image" content="https://muhammadtahasultan020.github.io/og-image.jpg?v=4">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": "https://muhammadtahasultan020.github.io/learning.html#page",
+  "url": "https://muhammadtahasultan020.github.io/learning.html",
+  "name": "Learning Bioinformatics, Genomics and AI",
+  "description": "Curated guide to bioinformatics, genomics, AI and machine learning resources mapped to open-source projects.",
+  "dateModified": "2026-12-26",
+  "author": {"@type": "Person", "@id": "https://muhammadtahasultan020.github.io/#person", "name": "Muhammad Taha Sultan", "url": "https://muhammadtahasultan020.github.io/"},
+  "about": ["Bioinformatics", "Genomics", "Variant calling", "Antimicrobial resistance", "Nextflow", "RNA-seq", "Machine learning", "Protein language models"]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Archivo:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=11">
+</head>
+<body>
+<div class="scroll-progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to main content</a>
+<nav aria-label="Page sections"><div class="wrap">
+  <a class="logo" href="/">Muhammad <span>Taha Sultan</span></a>
+  <ul><li><a href="/#about">About</a></li><li><a href="/#projects">Projects</a></li><li><a href="/#skills">Skills</a></li><li><a href="/learning.html" aria-current="page">Learning</a></li><li><a href="/#contact">Contact</a></li></ul>
+</div></nav>
+<main id="main"><div class="wrap">
+  <section class="learn-hero" aria-labelledby="learn-h">
+    <p class="kicker">Learning · Guide</p>
+    <h1 id="learn-h" class="learn-title">Learning <span class="grad-text">bioinformatics,</span><br>genomics &amp; AI.</h1>
+    <p class="sec-lead">I built my projects from primary sources: official documentation, public databases and the original papers. This guide collects those sources in the order I would learn them — 49 curated resources, each with a reason it earns its place. Tools behind my own projects are marked; the rest are the authoritative next reading.</p>
+    <div class="btn-row">
+      <a rel="noopener" class="btn btn-primary magnetic" href="https://github.com/MuhammadTahaSultan020/bioinformatics-linux-practice">Start with Linux practice</a>
+      <a class="btn btn-ghost magnetic" href="#path">See the learning path</a>
+    </div>
+    <p class="seq-strip learn-seq" aria-hidden="true">ATGCGTACGTAGCTAGCTACGATCGATCGTACG</p>
+  </section>
+
+  <section id="path" aria-labelledby="path-h">
+    <p class="kicker reveal">Path · Beginner to project level</p>
+    <h2 id="path-h" class="reveal">A path that <span class="grad-text">builds</span> as it goes</h2>
+    <p class="sec-lead reveal">Each stage ends with something built, because reading about pipelines is not the same as running one.</p>
+    <div class="path-grid">
+<article class="path-card reveal"><h3>Stage 1 — Command line</h3><p class="path-skills">Shell, Git, Conda</p><p>Work through the Unix Shell lesson, then my Linux practice repository. Build: a script that counts sequences in a FASTA file and logs what it did.</p></article>
+<article class="path-card reveal"><h3>Stage 2 — Biological data</h3><p class="path-skills">Databases & formats</p><p>Explore NCBI, Ensembl and UniProt until accessions, transcripts and proteins feel concrete. Build: retrieve a gene, its transcripts and its protein, and explain each identifier.</p></article>
+<article class="path-card reveal"><h3>Stage 3 — First pipeline</h3><p class="path-skills">QC → align → call</p><p>Run FastQC, fastp, BWA and bcftools on public reads from SRA. Build: a variant-calling run with flagstat evidence, like my E. coli project.</p></article>
+<article class="path-card reveal"><h3>Stage 4 — Reproducibility</h3><p class="path-skills">Nextflow, Docker, HPC</p><p>Rebuild that pipeline in Nextflow and run it under SLURM. Build: the same result from a clean clone, resumable after interruption.</p></article>
+<article class="path-card reveal"><h3>Stage 5 — Statistics & expression</h3><p class="path-skills">R, DESeq2, confounding</p><p>Learn differential expression with DESeq2 and interrogate metadata before trusting groups. Build: an RNA-seq contrast with confounders named and handled.</p></article>
+<article class="path-card reveal"><h3>Stage 6 — Machine learning</h3><p class="path-skills">Evaluation before models</p><p>scikit-learn first, then LightGBM and PyTorch; read the leakage paper before splitting any dataset. Build: a classifier evaluated on groups it never saw, like VariantScope's gene-disjoint test.</p></article>
+    </div>
+  </section>
+
+    <section id="linux" aria-labelledby="linux-h">
+      <p class="kicker reveal">01 · Learning</p>
+      <h2 id="linux-h" class="reveal">Linux & HPC practice</h2>
+      <p class="sec-lead reveal">The ground every pipeline stands on. My practice repository is the hands-on companion; the lessons and manuals beside it are the authoritative references.</p>
+      <ul class="res-list reveal">
+<li><a rel="noopener" href="https://github.com/MuhammadTahaSultan020/bioinformatics-linux-practice">Bioinformatics Linux Practice — my repository</a><span>Runnable Bash, text-processing, Conda, SSH, SLURM and Docker exercises with tested outputs.</span><em>My practice</em></li>
+<li><a rel="noopener" href="https://swcarpentry.github.io/shell-novice/">Software Carpentry — The Unix Shell</a><span>The clearest free introduction to files, pipes, loops and shell scripts for researchers.</span><em>Lesson</em></li>
+<li><a rel="noopener" href="https://hpc-carpentry.github.io/hpc-intro/">HPC Carpentry — Introduction to HPC</a><span>How clusters, schedulers and shared filesystems actually work, taught for scientists.</span><em>Lesson</em></li>
+<li><a rel="noopener" href="https://slurm.schedmd.com/documentation.html">Slurm documentation</a><span>The official reference for sbatch, squeue and resource requests on HPC clusters.</span><em>Official docs</em></li>
+<li><a rel="noopener" href="https://bioconda.github.io/">Bioconda</a><span>The channel that makes most bioinformatics tools installable in reproducible Conda environments.</span><em>Official docs</em></li>
+<li><a rel="noopener" href="https://docs.docker.com/get-started/">Docker — get started</a><span>Containers explained by Docker itself; the basis of portable BioContainers workflows.</span><em>Official docs</em></li>
+<li><a rel="noopener" href="https://git-scm.com/book/en/v2">Pro Git book</a><span>The complete, free Git reference — version control is non-negotiable for research code.</span><em>Book</em></li>
+      </ul>
+    </section>
+    <section id="foundations" aria-labelledby="foundations-h">
+      <p class="kicker reveal">02 · Learning</p>
+      <h2 id="foundations-h" class="reveal">Bioinformatics & genomics foundations</h2>
+      <p class="sec-lead reveal">Primary databases first. Knowing where data comes from — and what its identifiers mean — prevents most downstream mistakes.</p>
+      <ul class="res-list reveal">
+<li><a rel="noopener" href="https://www.genome.gov/genetics-glossary">NHGRI Genetics Glossary</a><span>Plain-language definitions from the National Human Genome Research Institute.</span><em>Reference</em></li>
+<li><a rel="noopener" href="https://www.ncbi.nlm.nih.gov/">NCBI</a><span>GenBank, PubMed, BLAST and dozens of linked databases from the US National Library of Medicine.</span><em>Database</em></li>
+<li><a rel="noopener" href="https://blast.ncbi.nlm.nih.gov/Blast.cgi">NCBI BLAST</a><span>Sequence similarity search — still the first tool for asking what a sequence resembles.</span><em>Tool</em></li>
+<li><a rel="noopener" href="https://www.ebi.ac.uk/ena/browser/home">European Nucleotide Archive (ENA)</a><span>EMBL-EBI's archive of raw reads and assemblies, with stable accessions.</span><em>Database</em></li>
+<li><a rel="noopener" href="https://www.ncbi.nlm.nih.gov/sra">NCBI Sequence Read Archive</a><span>Where published sequencing reads live; the source of the reads in my variant-calling work.</span><em>Database</em></li>
+<li><a rel="noopener" href="https://www.ensembl.org/">Ensembl</a><span>Genome browser and annotation for vertebrates, with excellent tutorials.</span><em>Database</em></li>
+<li><a rel="noopener" href="https://useast.ensembl.org/info/website/tutorials/index.html">Ensembl tutorials</a><span>Guided practice in browsing genes, transcripts and variants in context.</span><em>Tutorial</em></li>
+<li><a rel="noopener" href="https://www.uniprot.org/">UniProt</a><span>The protein sequence and function reference behind the sequences in VariantScope.</span><em>Database</em></li>
+<li><a rel="noopener" href="https://www.ebi.ac.uk/interpro/">InterPro</a><span>Protein families, domains and functional sites, integrated across member databases.</span><em>Database</em></li>
+<li><a rel="noopener" href="https://alphafold.ebi.ac.uk/">AlphaFold Protein Structure Database</a><span>Predicted structures for the human proteome and beyond, with confidence scores.</span><em>Database</em></li>
+<li><a rel="noopener" href="https://www.ebi.ac.uk/training/">EMBL-EBI Training</a><span>Free courses from the institute behind Ensembl, UniProt and ENA.</span><em>Courses</em></li>
+<li><a rel="noopener" href="https://training.galaxyproject.org/">Galaxy Training Network</a><span>Hands-on, reproducible tutorials across genomics, transcriptomics and proteomics.</span><em>Tutorials</em></li>
+<li><a rel="noopener" href="https://rosalind.info/problems/locations/">Rosalind</a><span>Programming problems that teach bioinformatics algorithms by solving them.</span><em>Practice</em></li>
+      </ul>
+    </section>
+    <section id="variant" aria-labelledby="variant-h">
+      <p class="kicker reveal">03 · Learning</p>
+      <h2 id="variant-h" class="reveal">Variant calling, AMR & workflows</h2>
+      <p class="sec-lead reveal">The exact toolchain behind my E. coli projects, each linked to its official home.</p>
+      <ul class="res-list reveal">
+<li><a rel="noopener" href="https://www.bioinformatics.babraham.ac.uk/projects/fastqc/">FastQC</a><span>Read quality reports — the first check before any alignment.</span><em>Tool · used</em></li>
+<li><a rel="noopener" href="https://github.com/OpenGene/fastp">fastp</a><span>Fast adapter trimming and quality filtering with clear before/after reports.</span><em>Tool · used</em></li>
+<li><a rel="noopener" href="https://github.com/lh3/bwa">BWA</a><span>The aligner that maps short reads to a reference genome in my pipelines.</span><em>Tool · used</em></li>
+<li><a rel="noopener" href="https://www.htslib.org/">samtools / HTSlib</a><span>Reading, sorting, indexing and summarising alignments — flagstat evidence included.</span><em>Tool · used</em></li>
+<li><a rel="noopener" href="https://samtools.github.io/bcftools/bcftools.html">bcftools</a><span>Variant calling and VCF manipulation; the official manual is the reference.</span><em>Tool · used</em></li>
+<li><a rel="noopener" href="https://github.com/ablab/spades">SPAdes</a><span>Genome assembly from short reads, used before AMR screening in my project.</span><em>Tool · used</em></li>
+<li><a rel="noopener" href="https://github.com/ncbi/amr/wiki">NCBI AMRFinderPlus</a><span>Curated antimicrobial-resistance gene detection with a versioned reference database.</span><em>Tool · used</em></li>
+<li><a rel="noopener" href="https://training.nextflow.io/">Nextflow training</a><span>The official hands-on course for building reproducible, resumable pipelines.</span><em>Course · used</em></li>
+<li><a rel="noopener" href="https://nf-co.re/">nf-core</a><span>Community pipelines and standards showing what production Nextflow looks like.</span><em>Community</em></li>
+<li><a rel="noopener" href="https://www.ncbi.nlm.nih.gov/clinvar/">ClinVar</a><span>Clinician-submitted variant interpretations — the labelled data behind VariantScope.</span><em>Database · used</em></li>
+<li><a rel="noopener" href="https://gnomad.broadinstitute.org/">gnomAD</a><span>Population allele frequencies: how common a variant is in people without the disease.</span><em>Database</em></li>
+<li><a rel="noopener" href="https://clinicalgenome.org/">ClinGen</a><span>How variant evidence is curated into clinical assertions, gene by gene.</span><em>Reference</em></li>
+      </ul>
+    </section>
+    <section id="rna" aria-labelledby="rna-h">
+      <p class="kicker reveal">04 · Learning</p>
+      <h2 id="rna-h" class="reveal">RNA-seq, motifs & functional genomics</h2>
+      <p class="sec-lead reveal">From count matrices to binding motifs — the resources behind my heart-tissue and CTCF projects.</p>
+      <ul class="res-list reveal">
+<li><a rel="noopener" href="https://bioconductor.org/packages/release/bioc/html/DESeq2.html">DESeq2 (Bioconductor)</a><span>The standard differential-expression method, with vignettes that teach the statistics.</span><em>Tool · used</em></li>
+<li><a rel="noopener" href="https://bioconductor.org/packages/release/bioc/html/recount3.html">recount3 (Bioconductor)</a><span>Uniformly reprocessed public RNA-seq, including the GTEx data I analysed.</span><em>Data · used</em></li>
+<li><a rel="noopener" href="https://gtexportal.org/home/">GTEx Portal</a><span>Gene expression across human tissues, with donor metadata that demands careful handling.</span><em>Database · used</em></li>
+<li><a rel="noopener" href="https://www.encodeproject.org/">ENCODE Project</a><span>ChIP-seq and functional-genomics data — the real binding sites my CNN was tested on.</span><em>Database · used</em></li>
+<li><a rel="noopener" href="https://jaspar.elixir.no/">JASPAR</a><span>Curated transcription-factor binding profiles to compare learned motifs against.</span><em>Database</em></li>
+<li><a rel="noopener" href="https://meme-suite.org/meme/">MEME Suite</a><span>The classic motif discovery and scanning toolkit.</span><em>Tool</em></li>
+<li><a rel="noopener" href="https://bioconductor.org/help/">Bioconductor help & learning</a><span>Workflows and courses for genomic data analysis in R.</span><em>Courses</em></li>
+      </ul>
+    </section>
+    <section id="ml" aria-labelledby="ml-h">
+      <p class="kicker reveal">05 · Learning</p>
+      <h2 id="ml-h" class="reveal">AI & machine learning for biology</h2>
+      <p class="sec-lead reveal">Models are easy to train and easy to fool yourself with. These sources teach both the methods and the evaluation discipline.</p>
+      <ul class="res-list reveal">
+<li><a rel="noopener" href="https://docs.python.org/3/tutorial/">Python tutorial</a><span>The language itself, from its official documentation.</span><em>Official docs</em></li>
+<li><a rel="noopener" href="https://biopython.org/wiki/Documentation">Biopython documentation</a><span>Sequences, alignments and file formats handled properly in Python.</span><em>Library</em></li>
+<li><a rel="noopener" href="https://scikit-learn.org/stable/user_guide.html">scikit-learn user guide</a><span>Classical ML with honest model-selection guidance built in.</span><em>Library · used</em></li>
+<li><a rel="noopener" href="https://lightgbm.readthedocs.io/en/stable/">LightGBM documentation</a><span>Gradient boosting that powers VariantScope's classifier head.</span><em>Library · used</em></li>
+<li><a rel="noopener" href="https://pytorch.org/tutorials/">PyTorch tutorials</a><span>Deep learning from tensors to training loops, including the CNN ideas in my CTCF work.</span><em>Library · used</em></li>
+<li><a rel="noopener" href="https://github.com/facebookresearch/esm">ESM protein language models</a><span>Code and weights for the ESM2 embeddings at the heart of VariantScope.</span><em>Model · used</em></li>
+<li><a rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/36927031/">Lin et al., Science 2023 — ESM2 paper</a><span>Evolutionary-scale protein language modelling, the primary source.</span><em>Paper</em></li>
+<li><a rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov/37733863/">Cheng et al., Science 2023 — AlphaMissense</a><span>Proteome-wide missense prediction to read alongside VariantScope's approach.</span><em>Paper</em></li>
+<li><a rel="noopener" href="https://doi.org/10.1016/j.ajhg.2016.08.016">Ioannidis et al. — REVEL</a><span>The ensemble predictor that set the bar for missense scoring.</span><em>Paper</em></li>
+<li><a rel="noopener" href="https://doi.org/10.1016/j.patter.2023.100804">Kapoor & Narayanan — leakage in ML science</a><span>Why random splits flatter models — the thinking behind gene-disjoint evaluation.</span><em>Paper</em></li>
+      </ul>
+    </section>
+
+  <section id="project-map" aria-labelledby="map-h">
+    <p class="kicker reveal">Map · Projects to skills</p>
+    <h2 id="map-h" class="reveal">Where each project <span class="grad-text">teaches</span> what</h2>
+    <p class="sec-lead reveal">Every repository is a worked example of the resources above it in this guide.</p>
+    <ul class="res-list reveal">
+<li><a rel="noopener" href="https://github.com/MuhammadTahaSultan020/variantscope">VariantScope</a><span>ClinVar, UniProt, ESM2, LightGBM, gene-disjoint evaluation</span></li>
+<li><a rel="noopener" href="https://github.com/MuhammadTahaSultan020/ecoli-variant-calling">E. coli Variant Calling</a><span>SRA, FastQC, fastp, BWA, samtools, bcftools</span></li>
+<li><a rel="noopener" href="https://github.com/MuhammadTahaSultan020/ecoli-amr-detection">AMR Detection</a><span>SPAdes assembly, AMRFinderPlus, control-based validation</span></li>
+<li><a rel="noopener" href="https://github.com/MuhammadTahaSultan020/ecoli-nextflow-pipeline">Nextflow Pipeline</a><span>Nextflow DAGs, Conda per process, resumability</span></li>
+<li><a rel="noopener" href="https://github.com/MuhammadTahaSultan020/ctcf-motif-cnn">CTCF Motif CNN</a><span>ENCODE ChIP-seq, JASPAR motifs, PyTorch CNNs</span></li>
+<li><a rel="noopener" href="https://github.com/MuhammadTahaSultan020/heart-tissue-illness-vs-sudden-death">Heart Tissue Expression</a><span>GTEx, recount3, DESeq2, nested cross-validation</span></li>
+<li><a rel="noopener" href="https://github.com/MuhammadTahaSultan020/bioinformatics-linux-practice">Linux Practice</a><span>Bash, grep/sed/awk, SSH, SLURM, Docker</span></li>
+    </ul>
+    <div class="now reveal"><span class="dot" aria-hidden="true"></span><p><strong>Currently:</strong> VariantScope, my cancer genomics AI model — the Stage 6 ideas, live.</p><a href="/variantscope.html">Try the live demo →</a></div>
+  </section>
+</div></main>
+<footer><div class="wrap">
+  <p>© 2026 Muhammad Taha Sultan · BS Bioinformatics, Quaid-i-Azam University, Islamabad</p>
+  <p><a href="/">Home</a> · <a href="/learning.html">Learning</a> · <a rel="noopener" href="https://github.com/MuhammadTahaSultan020">GitHub</a> · <a rel="noopener" href="https://www.linkedin.com/in/muhammad-taha-sultan-a680b4331/">LinkedIn</a> · <a rel="noopener" href="https://orcid.org/0009-0004-8849-6334">ORCID</a></p>
+</div></footer>
+<button id="to-top" type="button" aria-label="Back to top">↑</button>
+<script defer src="/main.js?v=6"></script>
+</body>
+</html>
