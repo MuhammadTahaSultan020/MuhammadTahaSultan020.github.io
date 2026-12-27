@@ -268,3 +268,19 @@ nav ul a.active{color:var(--orange);box-shadow:inset 0 -3px 0 var(--orange)}
 .res-list em{font-family:var(--mono);font-style:normal;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);white-space:nowrap}
 @media(max-width:760px){.res-list li{grid-template-columns:1fr}.res-list em{white-space:normal}}
 .learn-teaser{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:1.4rem;margin-top:2.2rem}
+
+/* tools reference — clickable tags/skills into learning.html anchors */
+.tags a,.skills a,.path-skills a{color:inherit;text-decoration:none}
+.tags a:hover,.path-skills a:hover{color:var(--orange);text-decoration:underline;text-underline-offset:3px}
+.skills li a{display:block}
+.tags a:focus-visible,.skills a:focus-visible,.path-skills a:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.tool-index{margin-top:1.6rem}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:1.4rem;margin-top:2.2rem}
+.tool-entry{background:var(--card);border:2px solid var(--line);padding:1.5rem 1.6rem;box-shadow:6px 6px 0 rgba(10,37,64,.16);scroll-margin-top:6rem}
+.tool-entry:target{outline:3px solid var(--orange);outline-offset:3px;background:#fff7ed}
+.tool-entry h3{margin:.2rem 0 .6rem;font-size:1.35rem}
+.tool-entry p{margin:.5rem 0;color:var(--muted);font-size:.98rem}
+.tool-entry .tool-cat{font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:0}
+.tool-entry .tool-links a{font-weight:700;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--orange)}
+.tool-entry .tool-links a:hover{color:var(--orange)}
+@media(max-width:640px){.tool-entry{padding:1.2rem 1.1rem}}
