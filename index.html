@@ -115,7 +115,7 @@
     <div class="stats" aria-label="Project highlights in numbers">
       <div class="stat reveal"><b><span class="count" data-count="66133">66,133</span></b><span>ClinVar missense variants modelled in VariantScope across 7,422 genes</span></div>
       <div class="stat reveal"><b><span class="count" data-count="100">100</span>%</b><span>concordance with a published multidrug-resistant isolate profile</span></div>
-      <div class="stat reveal"><b><span class="count" data-count="97.75" data-decimals="2">97.75</span>%</b><span>accuracy of the CTCF motif CNN on ENCODE ChIP-seq sites</span></div>
+      <div class="stat reveal"><b><span class="count" data-count="97.75" data-decimals="2">97.75</span>%</b><span>selected-seed test accuracy of the CTCF motif CNN</span></div>
       <div class="stat reveal"><b><span class="count" data-count="0.896" data-decimals="3">0.896</span></b><span>AUROC on genes the VariantScope model had never seen (gene-disjoint test)</span></div>
     </div>
 
@@ -160,10 +160,10 @@
         </article>
         <article class="card reveal" data-cat="genomics"><span class="beam" aria-hidden="true"></span>
           <span class="num">/ 02</span>
-          <h3><a rel="noopener" href="https://github.com/MuhammadTahaSultan020/-Ecoli-variant-calling">E. coli Variant Calling</a></h3>
-          <p>End-to-end variant-calling pipeline on real <em>E. coli</em> K-12 sequencing data (SRA SRR2584863) with FastQC, fastp, BWA and bcftools, including a haploid-ploidy correction.<span class="result">34,384 variants identified.</span></p>
+          <h3><a rel="noopener" href="https://github.com/MuhammadTahaSultan020/ecoli-variant-calling">E. coli Variant Calling</a></h3>
+          <p>End-to-end variant-calling pipeline on Lenski LTEE <em>E. coli</em> B reads (SRA SRR2584863) against the REL606 ancestor with FastQC, fastp, BWA and bcftools, haploid calling and quality filtering.<span class="result">27 filtered variants at 80.2× mean depth; 99.996% reads mapped.</span></p>
           <ul class="tags"><li>Variant calling</li><li>BWA</li><li>bcftools</li><li>FastQC</li><li>fastp</li></ul>
-          <a rel="noopener" class="go" href="https://github.com/MuhammadTahaSultan020/-Ecoli-variant-calling">View repository →</a>
+          <a rel="noopener" class="go" href="https://github.com/MuhammadTahaSultan020/ecoli-variant-calling">View repository →</a>
         </article>
         <article class="card reveal" data-cat="genomics"><span class="beam" aria-hidden="true"></span>
           <span class="num">/ 03</span>
@@ -175,21 +175,21 @@
         <article class="card reveal" data-cat="genomics workflow"><span class="beam" aria-hidden="true"></span>
           <span class="num">/ 04</span>
           <h3><a rel="noopener" href="https://github.com/MuhammadTahaSultan020/ecoli-nextflow-pipeline">E. coli Variant-Calling Pipeline — Nextflow</a></h3>
-          <p>Reproducible Nextflow rebuild of the variant-calling pipeline: dependency-tracked DAG, per-process Conda environments, resumability and parallelism.<span class="result">94.33% mapping rate; results identical to the original pipeline.</span></p>
+          <p>Reproducible Nextflow rebuild of the variant-calling pipeline: dependency-tracked DAG, per-process Conda environments, resumability and parallelism.<span class="result">99.996% mapping rate; variant set identical to the Bash pipeline.</span></p>
           <ul class="tags"><li>Nextflow</li><li>Workflow</li><li>Reproducibility</li><li>Genomics</li></ul>
           <a rel="noopener" class="go" href="https://github.com/MuhammadTahaSultan020/ecoli-nextflow-pipeline">View repository →</a>
         </article>
         <article class="card reveal" data-cat="ai"><span class="beam" aria-hidden="true"></span>
           <span class="num">/ 05</span>
           <h3><a rel="noopener" href="https://github.com/MuhammadTahaSultan020/ctcf-motif-cnn">CTCF Motif Rediscovery with a CNN</a></h3>
-          <p>A convolutional neural network built from scratch — single NumPy neuron to PyTorch model — that rediscovers the CTCF transcription-factor binding motif and is tested on real ENCODE ChIP-seq sites.<span class="result">97.75% accuracy; learned filter matched the motif at 19/19 positions.</span></p>
+          <p>A convolutional neural network built from scratch — single NumPy neuron to PyTorch model — that rediscovers the CTCF transcription-factor binding motif and is tested on real ENCODE ChIP-seq sites.<span class="result">97.75% selected-seed test accuracy (94.6% ± 3.8% across seeds); learned filter matched the motif at 19/19 positions; real ENCODE AUC 0.919.</span></p>
           <ul class="tags"><li>Deep learning</li><li>CNN</li><li>PyTorch</li><li>Motif discovery</li></ul>
           <a rel="noopener" class="go" href="https://github.com/MuhammadTahaSultan020/ctcf-motif-cnn">View repository →</a>
         </article>
         <article class="card reveal" data-cat="ai genomics"><span class="beam" aria-hidden="true"></span>
           <span class="num">/ 06</span>
           <h3><a rel="noopener" href="https://github.com/MuhammadTahaSultan020/heart-tissue-illness-vs-sudden-death">Heart Tissue Gene Expression: Illness vs. Sudden Death</a></h3>
-          <p>RNA-seq differential expression (DESeq2) plus machine learning on 942 GTEx human heart-tissue samples, grouped by Hardy Scale, with confound correction.<span class="result">305 significant genes; best classifier ROC-AUC 0.91.</span></p>
+          <p>RNA-seq differential expression plus nested-cross-validation machine learning on 941 GTEx human heart-tissue samples, grouped by Hardy Scale with ventilator cases excluded from the primary contrast and confound adjustment.<span class="result">220 significant genes; nested-CV ROC-AUC 0.897.</span></p>
           <ul class="tags"><li>RNA-seq</li><li>DESeq2</li><li>Machine learning</li><li>GTEx</li></ul>
           <a rel="noopener" class="go" href="https://github.com/MuhammadTahaSultan020/heart-tissue-illness-vs-sudden-death">View repository →</a>
         </article>
