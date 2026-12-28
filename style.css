@@ -284,3 +284,109 @@ nav ul a.active{color:var(--orange);box-shadow:inset 0 -3px 0 var(--orange)}
 .tool-entry .tool-links a{font-weight:700;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--orange)}
 .tool-entry .tool-links a:hover{color:var(--orange)}
 @media(max-width:640px){.tool-entry{padding:1.2rem 1.1rem}}
+
+/* design refinement pass 2026-12-28 — hierarchy, rhythm, micro-polish.
+   Same identity; no new libraries, no layout-structure changes. */
+body{font-size:1.0625rem;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2{text-wrap:balance}
+p,li{text-wrap:pretty}
+::selection{background:var(--teal);color:#fff}
+html{scrollbar-color:var(--teal) var(--paper2)}
+::-webkit-scrollbar{width:11px}
+::-webkit-scrollbar-track{background:var(--paper2)}
+::-webkit-scrollbar-thumb{background:var(--teal);border:2px solid var(--paper2)}
+::-webkit-scrollbar-thumb:hover{background:var(--orange)}
+
+/* nav: quieter, crisper */
+nav{box-shadow:0 1px 0 rgba(10,37,64,.08),0 10px 30px rgba(10,37,64,.06)}
+.logo{font-size:1.22rem}
+nav ul a{transition:color .18s,border-bottom-color .18s}
+
+/* hero: tighter hierarchy, photo feels placed not pasted */
+.eyebrow{display:inline-flex;align-items:center;gap:.55rem}
+.eyebrow::after{content:"";width:2.2rem;border-top:2px solid var(--orange)}
+h1{line-height:.98}
+.lead{font-size:1.12rem;line-height:1.72}
+.hero-figure{transform:rotate(-1.1deg);transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s}
+.hero-figure:hover{transform:rotate(0deg) translateY(-4px);box-shadow:0 36px 72px rgba(10,37,64,.24),0 6px 18px rgba(10,37,64,.12)}
+.btn{border-radius:3px;letter-spacing:.01em}
+.btn:active{transform:translate(1px,1px)}
+
+/* stats ledger: tabular figures, calmer hover */
+.stat{transition:background .2s}
+.stat:hover{background:#fff}
+.stat b{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.stat>span{font-size:.92rem;line-height:1.5}
+
+/* section rhythm */
+section{padding-top:6.2rem}
+.kicker{font-size:.8rem}
+.kicker::after{background:linear-gradient(90deg,var(--orange) 0 3.5rem,var(--hair) 3.5rem);border-top:none;height:1px}
+.sec-lead{font-size:1.08rem;line-height:1.7}
+#about p{line-height:1.78}
+#about p:first-of-type::first-letter{font-size:1.9em;line-height:.85;float:left;padding:.06em .12em 0 0;color:var(--orange);font-weight:700}
+
+/* cards: accent spine + lift, featured keeps dark */
+.card{border-top:5px solid var(--teal);border-radius:4px}
+.card:nth-child(even){border-top-color:var(--orange)}
+.card.featured{border-top-color:var(--orange-bright)}
+.card:hover{transform:translateY(-4px)}
+.card h3{letter-spacing:-.015em}
+.card p{line-height:1.68}
+.result{font-variant-numeric:tabular-nums}
+.filters button{border-radius:999px}
+.filters button:hover{transform:translateY(-1px)}
+.filters button:active{transform:translateY(0)}
+
+/* skills: whole-box links already; add print shadow on hover */
+.skills li{border-radius:3px}
+.skills li:hover{box-shadow:4px 4px 0 rgba(10,37,64,.85)}
+.skills li a:focus-visible{outline-offset:-3px}
+
+/* dark band + contact: subtle dot texture, no glow */
+.seq-band{background-image:radial-gradient(rgba(103,232,249,.13) 1px,transparent 1.4px);background-size:26px 26px}
+.contact-box{background-image:radial-gradient(rgba(238,246,250,.09) 1px,transparent 1.4px);background-size:24px 24px;border-radius:4px}
+.edu,.now,.terminal,.demo-box{border-radius:4px}
+
+/* learning: rows respond, entries lift */
+.res-list li{transition:background .18s,padding-left .18s;border-radius:3px}
+.res-list li:hover{background:#fff;padding-left:.7rem}
+.path-card,.tool-entry{border-top:5px solid var(--teal);border-radius:4px;transition:transform .22s ease,box-shadow .22s ease}
+.path-card:nth-child(even),.tool-entry:nth-child(even){border-top-color:var(--orange)}
+.path-card:hover,.tool-entry:hover{transform:translateY(-3px);box-shadow:9px 9px 0 rgba(10,37,64,.2)}
+.tool-entry:target{transform:none}
+
+/* demo: tabular probability, crisper inputs */
+#res-prob{font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.demo-form input{border-radius:3px}
+.demo-examples button{border-radius:999px}
+
+/* footer: sign-off weight */
+footer{padding-bottom:3.2rem}
+footer a{text-decoration:none;border-bottom:2px solid var(--orange)}
+footer a:hover{color:var(--orange)}
+
+/* mobile rhythm */
+@media(max-width:640px){
+  body{font-size:1rem}
+  section{padding-top:4.4rem}
+  header.hero{padding:7rem 0 3.4rem}
+  .hero-figure{transform:rotate(-.6deg)}
+  .btn-row .btn{flex:1 1 100%}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat{padding:1.15rem 1rem 1rem;border-top:1px solid var(--hair)}
+  .stat b{font-size:2.05rem}
+  .card{padding:1.4rem 1.25rem 1.25rem}
+  .contact-box{padding:2.2rem 1.3rem}
+  .term-body{font-size:.84rem;min-height:9.5em}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-figure,.card:hover,.path-card:hover,.tool-entry:hover{transform:none}
+  .res-list li:hover{padding-left:.2rem}
+}
+@media print{
+  nav,.marquee,#to-top,.scroll-progress,.cursor-ring,.terminal{display:none!important}
+  body{background:#fff;font-size:11pt}
+  section{padding-top:2rem}
+  .card,.tool-entry,.path-card{box-shadow:none;break-inside:avoid}
+}
