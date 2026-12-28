@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VariantScope — Cancer Genomics AI by Muhammad Taha Sultan</title>
+<title>VariantScope: Cancer Genomics AI by Muhammad Taha Sultan</title>
 <meta name="description" content="VariantScope live demo: predict missense variant pathogenicity in your browser with ESM2 embeddings and LightGBM. Gene-disjoint AUROC 0.896 on 66,133 ClinVar variants. By Muhammad Taha Sultan, Quaid-i-Azam University.">
 <meta name="theme-color" content="#f6f9fb">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net https://rest.uniprot.org; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
@@ -13,7 +13,7 @@
 <link rel="canonical" href="https://muhammadtahasultan020.github.io/variantscope.html">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
 <meta property="og:type" content="article">
-<meta property="og:title" content="VariantScope — Cancer Genomics AI by Muhammad Taha Sultan">
+<meta property="og:title" content="VariantScope: Cancer Genomics AI by Muhammad Taha Sultan">
 <meta property="og:description" content="Live in-browser demo: ESM2 + LightGBM missense pathogenicity prediction, gene-disjoint AUROC 0.896 on 66,133 ClinVar variants.">
 <meta property="og:url" content="https://muhammadtahasultan020.github.io/variantscope.html">
 <meta property="og:image" content="https://muhammadtahasultan020.github.io/og-image.png?v=3">
@@ -44,7 +44,7 @@
   <section aria-labelledby="vs-h" style="padding-top:8rem">
     <p class="kicker">Project · Cancer Genomics AI</p>
     <h1 id="vs-h" style="font-size:clamp(2.6rem,7vw,4.6rem)">Variant<span class="grad-text">Scope</span></h1>
-    <p class="sec-lead">I built VariantScope to predict missense variant pathogenicity honestly — tested on genes the model never saw in training. <strong>Muhammad Taha Sultan</strong>, BS Bioinformatics, Quaid-i-Azam University, Islamabad.</p>
+    <p class="sec-lead">I built VariantScope to predict missense variant pathogenicity honestly. It is tested on genes the model never saw in training. <strong>Muhammad Taha Sultan</strong>, BS Bioinformatics, Quaid-i-Azam University, Islamabad.</p>
     <div class="stats" style="margin-top:2rem">
       <div class="stat"><b>66,133</b><span>WT-validated <a href="/learning.html#tool-clinvar">ClinVar</a> missense variants used for modelling (of 67,382 quality-filtered)</span></div>
       <div class="stat"><b>7,422</b><span>genes represented in the modelled dataset</span></div>
@@ -81,15 +81,15 @@
       <div class="res-bar" aria-hidden="true"><div id="res-bar-fill"></div></div>
       <p id="res-explain"></p>
     </div>
-    <p class="demo-note"><strong>Research only.</strong> VariantScope is a research model, not a clinical tool — its predictions are not a diagnosis and must not guide medical decisions. The example variants were in the training data; the gene-disjoint AUROC of 0.896 is the honest estimate for novel genes.</p>
+    <p class="demo-note"><strong>Research only.</strong> VariantScope is a research model, not a clinical tool. Its predictions are not a diagnosis and must not guide medical decisions. The example variants were in the training data; the gene-disjoint AUROC of 0.896 is the honest estimate for novel genes.</p>
   </section>
   <section aria-labelledby="why-h">
     <h2 id="why-h">Why gene-disjoint evaluation?</h2>
-    <p class="sec-lead">Most variant-pathogenicity models are tested on a random split, so variants from the same gene appear in both training and test data — the model can memorise which genes are usually pathogenic instead of learning what makes a variant harmful. VariantScope tests on genes the model never saw during training, and includes a gene-identity null model that exposes how much of the usual score is memorisation. The honest score is lower, and it is the one that matters for a new gene.</p>
+    <p class="sec-lead">Most variant-pathogenicity models are tested on a random split, so variants from the same gene appear in both training and test data. The model can then memorise which genes are usually pathogenic instead of learning what makes a variant harmful. VariantScope tests on genes the model never saw during training. It also includes a gene-identity null model that shows how much of the usual score is memorisation. The honest score is lower, and it is the one that matters for a new gene.</p>
   </section>
   <section aria-labelledby="method-h">
     <h2 id="method-h">Method</h2>
-    <p class="sec-lead">Pathogenic versus benign missense variants from <a href="/learning.html#tool-clinvar">ClinVar</a>, quality-filtered and wild-type-validated against <a href="/learning.html#tool-uniprot">UniProt</a> (98.15% match). Features combine amino-acid change properties (BLOSUM, Grantham, physicochemical deltas) with ESM2-8M protein language model embeddings — mutant-minus-wild-type delta, mean window embedding, and zero-shot log-odds over a ±100 amino-acid window. Ablation under gene-disjoint evaluation: phase-1 features alone AUROC 0.768, ESM2 alone 0.891, combined 0.896. Random-split scores inflate to 0.946 because window embeddings act as protein fingerprints — the gene-disjoint number is the honest one.</p>
+    <p class="sec-lead">Pathogenic versus benign missense variants from <a href="/learning.html#tool-clinvar">ClinVar</a>, quality-filtered and wild-type-validated against <a href="/learning.html#tool-uniprot">UniProt</a> (98.15% match). The features combine amino-acid change properties (BLOSUM, Grantham and physicochemical deltas) with ESM2-8M protein language model embeddings. Those embeddings are the mutant-minus-wild-type delta, a mean window embedding and zero-shot log-odds over a ±100 amino-acid window. Ablation under gene-disjoint evaluation: phase-1 features alone AUROC 0.768, ESM2 alone 0.891, combined 0.896. Random-split scores inflate to 0.946 because window embeddings act as protein fingerprints. The gene-disjoint number is the honest one.</p>
     <div class="btn-row" style="margin-top:1.6rem">
       <a rel="noopener" class="btn btn-primary" href="https://github.com/MuhammadTahaSultan020/variantscope">View code on GitHub</a>
       <a class="btn btn-ghost" href="/#projects">All projects</a>
