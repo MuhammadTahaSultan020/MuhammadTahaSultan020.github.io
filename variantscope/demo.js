@@ -1,4 +1,4 @@
-/* VariantScope live demo — fully client-side inference.
+/* VariantScope live demo: fully client-side inference.
    ESM2-8M (quantized ONNX) + LightGBM classifier (ONNX), identical
    +/-100aa window and feature construction to training
    (src/esm_features.py, src/features.py, src/train_phase2.py).
@@ -34,11 +34,59 @@ function phase1Features(wt, mut, position) {
   return f;
 }
 
+const MISSENSE_EXAMPLES = { CFTR: "G551D", HBB: "E7V", PAH: "R408W", TP53: "R248Q", KRAS: "G12D", BRCA1: "C61G" };
+
+function missenseOnlyError(gene, kind, detail) {
+  const g = (gene || "").trim().toUpperCase();
+  const ex = MISSENSE_EXAMPLES[g];
+  return "That is " + kind + ", not a missense change. " + detail +
+    " VariantScope scores missense changes only, where one amino acid is replaced by another, so it cannot score this one." +
+    (ex ? " Try a missense change in " + g + " instead, for example " + g + " " + ex + "."
+        : " Try a missense change instead, for example TP53 R248Q.");
+}
+
+function nonMissenseError(gene, text) {
+  const raw = text.trim().replace(/\s+/g, "");
+  const t = raw.replace(/^p\./i, "");
+  const low = t.toLowerCase();
+  if (/^c\./i.test(raw) || /^n\./i.test(raw))
+    return missenseOnlyError(gene, "DNA (c.) notation, often used for splice or coding changes",
+      "The protein effect needs to be worked out first.");
+  if (low.includes("delins"))
+    return missenseOnlyError(gene, "a deletion-insertion (delins)",
+      "Part of the protein is removed and replaced with a different sequence.");
+  if (low.includes("del"))
+    return missenseOnlyError(gene, "a deletion",
+      "An amino acid is removed from the protein rather than replaced.");
+  if (low.includes("ins"))
+    return missenseOnlyError(gene, "an insertion",
+      "Extra amino acids are added to the protein.");
+  if (low.includes("dup"))
+    return missenseOnlyError(gene, "a duplication",
+      "Part of the protein sequence is repeated.");
+  if (low.includes("fs"))
+    return missenseOnlyError(gene, "a frameshift",
+      "The reading frame shifts and the rest of the protein changes.");
+  if (low.includes("ter") || t.includes("*"))
+    return missenseOnlyError(gene, "a nonsense (stop) change",
+      "It creates a stop signal and cuts the protein short.");
+  if (t.includes("="))
+    return missenseOnlyError(gene, "a synonymous change",
+      "The amino acid stays the same, so there is no substitution to score.");
+  if (low.includes("ext"))
+    return missenseOnlyError(gene, "a stop-loss extension",
+      "The protein runs past its normal stop signal.");
+  return null;
+}
+
 function parseChange(text) {
-  const t = text.trim().replace(/^p\./i, "");
-  let m = t.match(/^([A-Z][a-z]{2})(\d+)([A-Z][a-z]{2})$/);
-  if (m && AA3[m[1]] && AA3[m[3]])
-    return { wt: AA3[m[1]], position: +m[2], mut: AA3[m[3]] };
+  const t = text.trim().replace(/\s+/g, "").replace(/^p\./i, "");
+  let m = t.match(/^([A-Za-z]{3})(\d+)([A-Za-z]{3})$/);
+  if (m) {
+    const cap = x => x.charAt(0).toUpperCase() + x.slice(1).toLowerCase();
+    if (AA3[cap(m[1])] && AA3[cap(m[3])])
+      return { wt: AA3[cap(m[1])], position: +m[2], mut: AA3[cap(m[3])] };
+  }
   m = t.match(/^([A-Z])(\d+)([A-Z])$/i);
   if (m) return { wt: m[1].toUpperCase(), position: +m[2], mut: m[3].toUpperCase() };
   return null;
@@ -120,11 +168,14 @@ async function runEsm(windowSeq) {
 
 async function predict(gene, changeText, status) {
   const parsed = parseChange(changeText);
-  if (!parsed) throw new Error("Could not parse the protein change. Use p.Arg248Gln or R248Q.");
+  if (!parsed) {
+    const specific = nonMissenseError(gene, changeText);
+    throw new Error(specific || "Could not read that protein change. Use a missense change like p.Arg248Gln or R248Q.");
+  }
   const { wt, position, mut } = parsed;
   if (!AA_ORDER.includes(wt) || !AA_ORDER.includes(mut))
     throw new Error("Wild-type and mutant must be standard amino acids.");
-  if (wt === mut) throw new Error("Wild-type and mutant amino acids are identical — not a missense change.");
+  if (wt === mut) throw new Error(missenseOnlyError(gene, "a synonymous change", "The amino acid stays the same, so there is no substitution to score."));
   await loadModels(status);
   const entry = await getSequence(gene.toUpperCase(), status);
   const seq = entry.sequence;
@@ -180,7 +231,7 @@ function band(p) {
   if (p >= 0.9) return ["Strong pathogenic evidence", "The model is highly confident this substitution is damaging."];
   if (p >= 0.75) return ["Moderate pathogenic evidence", "The model leans clearly pathogenic."];
   if (p >= 0.55) return ["Weak pathogenic evidence", "The model leans pathogenic, but with real uncertainty."];
-  if (p > 0.45) return ["Uncertain", "The model cannot separate this variant confidently — treat as a VUS-like result."];
+  if (p > 0.45) return ["Uncertain", "The model cannot separate this variant confidently. Treat it as a VUS-like result."];
   if (p > 0.25) return ["Weak benign evidence", "The model leans benign, but with real uncertainty."];
   if (p > 0.1) return ["Moderate benign evidence", "The model leans clearly benign."];
   return ["Strong benign evidence", "The model is highly confident this substitution is tolerated."];
