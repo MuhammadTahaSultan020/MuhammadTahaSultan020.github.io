@@ -56,7 +56,7 @@
   <section class="demo-box" aria-labelledby="demo-h">
     <p class="kicker">Live demo · runs in your browser</p>
     <h2 id="demo-h">Try VariantScope</h2>
-    <p class="sec-lead">Enter a gene and a missense protein change to get a model-estimated probability under the research evaluation setting. The prediction runs in your browser. If the gene is not one of the 58 bundled cancer genes, the gene symbol is sent to UniProt to fetch its reference sequence. The protein change itself is not sent.</p>
+    <p class="sec-lead">Enter a gene and a missense protein change to get p(pathogenic), the model-estimated probability of pathogenic classification under the research evaluation setting. The prediction runs in your browser. If the gene is not one of the 58 bundled cancer genes, the gene symbol is sent to UniProt to fetch its reference sequence. The protein change itself is not sent.</p>
     <form class="demo-form" id="demo-form">
       <label>Gene symbol
         <input id="gene" name="gene" type="text" placeholder="TP53" autocomplete="off" required>
@@ -82,14 +82,14 @@
       <h3 id="res-title"></h3>
       <dl class="res-meta" id="res-meta"></dl>
       <p class="res-class" id="res-class"></p>
-      <p class="res-prob-label">Model-estimated probability under the research evaluation setting</p>
+      <p class="res-prob-label">p(pathogenic): model-estimated probability of pathogenic classification</p>
       <div class="res-row"><span id="res-prob"></span><span id="res-band"></span></div>
       <div class="res-bar" aria-hidden="true"><div id="res-bar-fill"></div></div>
       <div class="score-compare" aria-label="Raw and calibrated model scores">
         <p class="score-compare-title">Raw score before calibration, and calibrated model-estimated probability</p>
         <div class="score-row"><span>Raw model score</span><div class="score-track"><div id="score-raw-fill"></div></div><b id="score-raw-val"></b></div>
-        <div class="score-row"><span>Calibrated probability</span><div class="score-track"><div id="score-cal-fill"></div></div><b id="score-cal-val"></b></div>
-        <p class="score-compare-note">Platt scaling maps the raw classifier score to the calibrated probability shown above. Both are model outputs, not clinical evidence.</p>
+        <div class="score-row"><span>Calibrated p(pathogenic)</span><div class="score-track"><div id="score-cal-fill"></div></div><b id="score-cal-val"></b></div>
+        <p class="score-compare-note">Platt scaling maps the raw classifier score to calibrated p(pathogenic) shown above. The percentage is always the pathogenic probability, never the benign probability. A value below 50% gives a benign predicted class. Both scores are model outputs, not clinical evidence.</p>
       </div>
       <p id="res-explain"></p>
       <p class="res-training" id="res-training"></p>
@@ -131,7 +131,7 @@
     <div><dt>UniProt accession and reference sequence</dt><dd id="rep-accession"></dd></div>
     <div><dt>Reference sequence validation</dt><dd id="rep-validation"></dd></div>
     <div><dt>Predicted class</dt><dd id="rep-class"></dd></div>
-    <div><dt>Model-estimated probability</dt><dd id="rep-prob"></dd></div>
+    <div><dt>p(pathogenic), model-estimated probability of pathogenic classification</dt><dd id="rep-prob"></dd></div>
     <div><dt>Raw model score</dt><dd id="rep-raw"></dd></div>
     <div><dt>ESM2 and substitution features</dt><dd id="rep-esm"></dd></div>
     <div><dt>Training-gene representation</dt><dd id="rep-training"></dd></div>
@@ -146,6 +146,6 @@
   <p>© 2026 Muhammad Taha Sultan · BS Bioinformatics, Quaid-i-Azam University, Islamabad</p>
   <p><a href="/">Home</a> · <a rel="noopener" href="https://github.com/MuhammadTahaSultan020">GitHub</a> · <a rel="noopener" href="https://orcid.org/0009-0004-8849-6334">ORCID</a></p>
 </div></footer>
-<script src="/variantscope/demo.js?v=5" defer></script>
+<script src="/variantscope/demo.js?v=6" defer></script>
 </body>
 </html>
