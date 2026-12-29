@@ -163,20 +163,40 @@ async function loadModels(status) {
 async function getSequence(gene, status) {
   if (!geneDb) geneDb = await (await fetch("/variantscope/genes.json")).json();
   if (geneDb[gene]) return { accession: geneDb[gene].accession, sequence: geneDb[gene].sequence,
-                             source: "bundled sequence", ambiguousAccessions: [] };
-  status("Fetching " + gene + " sequence from UniProt…");
+                             source: "bundled sequence",
+                             isoformLabel: "Canonical isoform (bundled sequence, verified against the UniProt reviewed entry)",
+                             ambiguousAccessions: [] };
+  status("Fetching " + gene + " sequence from UniProt\u2026");
   const q = encodeURIComponent("gene_exact:" + gene + " AND organism_id:9606 AND reviewed:true");
   const url = "https://rest.uniprot.org/uniprotkb/search?query=" + q +
-              "&fields=accession,sequence&format=json&size=10";
+              "&fields=accession,id,gene_primary,cc_alternative_products,sequence&format=json&size=10";
   const res = await fetch(url);
   if (!res.ok) throw new Error("UniProt lookup failed for gene " + gene + " (HTTP " + res.status + "). Check your connection and try again.");
   const data = await res.json();
   if (!data.results || !data.results.length)
     throw new Error("Unknown gene: " + gene + " was not found in reviewed human UniProt. Check the symbol (for example TP53 or BRCA1) and use the official human gene symbol.");
-  const accessions = [...new Set(data.results.map(r => r.primaryAccession))];
-  const r = data.results[0];
+  /* Prefer an entry whose primary gene name matches exactly, then verify
+     canonical status: the displayed isoform in the alternative-products
+     comment is the canonical sequence. No such comment means a single
+     reviewed sequence. Anything else is labelled as selected, not canonical. */
+  const primary = r => ((r.genes || [])[0] || {}).geneName ? r.genes[0].geneName.value : "";
+  const exact = data.results.filter(r => primary(r).toUpperCase() === gene);
+  const r = exact.length ? exact[0] : data.results[0];
+  const accessions = [...new Set(data.results.map(x => x.primaryAccession))];
+  let displayed = null, hasAlt = false;
+  for (const c of (r.comments || [])) {
+    if (c.commentType !== "ALTERNATIVE PRODUCTS") continue;
+    hasAlt = true;
+    for (const iso of (c.isoforms || []))
+      if (iso.isoformSequenceStatus === "Displayed") displayed = (iso.isoformIds || [])[0] || null;
+  }
+  const canonicalVerified = !hasAlt || (displayed !== null &&
+    (displayed === r.primaryAccession || displayed === r.primaryAccession + "-1"));
+  const isoformLabel = canonicalVerified
+    ? "Canonical isoform (UniProt reviewed entry" + (displayed ? ", displayed isoform " + displayed : ", single reviewed sequence") + ")"
+    : "Selected reviewed UniProt sequence (canonical status could not be verified for this entry)";
   return { accession: r.primaryAccession, sequence: r.sequence.value,
-           source: "UniProt reviewed human",
+           source: "UniProt reviewed human", isoformLabel,
            ambiguousAccessions: accessions.length > 1 ? accessions : [] };
 }
 
@@ -208,12 +228,12 @@ async function predict(gene, changeText, status) {
   const seq = entry.sequence;
   if (position < 1 || position > seq.length)
     throw new Error("Invalid position " + position + ": " + gene.toUpperCase() + " (" + entry.accession +
-      ", canonical isoform, " + entry.source + ") is " + seq.length +
+      ", " + entry.isoformLabel + ", " + entry.source + ") is " + seq.length +
       " amino acids long, so valid positions are 1 to " + seq.length + ".");
   const actual = seq[position - 1];
   if (actual !== wt)
     throw new Error("Wild-type mismatch: you entered " + wt + " at position " + position + ", but " +
-      gene.toUpperCase() + " (" + entry.accession + ", canonical isoform, " + entry.source +
+      gene.toUpperCase() + " (" + entry.accession + ", " + entry.isoformLabel + ", " + entry.source +
       ", length " + seq.length + ") has " + actual + " there. Expected " + actual + ", got " + wt +
       ". This often means the change uses different transcript or isoform numbering. Check the numbering against " +
       entry.accession + " and try again.");
@@ -253,7 +273,8 @@ async function predict(gene, changeText, status) {
   const calibrated = 1 / (1 + Math.exp(-(PLATT_A * Math.log(pc / (1 - pc)) + PLATT_B)));
   const training = await loadTrainingGenes();
   return { gene: gene.toUpperCase(), wt, position, mut, accession: entry.accession,
-           source: entry.source, seqLength: seq.length,
+           source: entry.source, isoformLabel: entry.isoformLabel, seqLength: seq.length,
+           deltaNorm: Math.sqrt(delta.reduce((s, x) => s + x * x, 0)),
            ambiguousAccessions: entry.ambiguousAccessions || [],
            trainingStatus: training ? (training.has(gene.toUpperCase()) ? "represented" : "not-represented") : "unavailable",
            raw, calibrated, logOdds,
@@ -262,13 +283,14 @@ async function predict(gene, changeText, status) {
 }
 
 function band(p) {
-  if (p >= 0.9) return ["Strong pathogenic evidence", "The model is highly confident this substitution is damaging."];
-  if (p >= 0.75) return ["Moderate pathogenic evidence", "The model leans clearly pathogenic."];
-  if (p >= 0.55) return ["Weak pathogenic evidence", "The model leans pathogenic, but with real uncertainty."];
-  if (p > 0.45) return ["Uncertain", "The model cannot separate this variant confidently. Treat it as a VUS-like result."];
-  if (p > 0.25) return ["Weak benign evidence", "The model leans benign, but with real uncertainty."];
-  if (p > 0.1) return ["Moderate benign evidence", "The model leans clearly benign."];
-  return ["Strong benign evidence", "The model is highly confident this substitution is tolerated."];
+  /* Neutral model-score bands. These describe the model output only.
+     They are not clinical evidence categories, and a score near 0.5 is
+     not a VUS classification. */
+  if (p >= 0.85) return ["High model score towards pathogenic classification", "The model score is high towards the pathogenic class. This is a model score, not clinical evidence."];
+  if (p >= 0.60) return ["Moderate model score towards pathogenic classification", "The model score leans towards the pathogenic class, with uncertainty. This is a model score, not clinical evidence."];
+  if (p > 0.40) return ["Indeterminate model score", "The model score is near the middle, so the model does not separate this variant confidently. This is not a clinical classification."];
+  if (p > 0.15) return ["Moderate model score towards benign classification", "The model score leans towards the benign class, with uncertainty. This is a model score, not clinical evidence."];
+  return ["High model score towards benign classification", "The model score is high towards the benign class. This is a model score, not clinical evidence."];
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -277,6 +299,25 @@ document.addEventListener("DOMContentLoaded", () => {
   const resultEl = document.getElementById("demo-result");
   const btn = document.getElementById("demo-btn");
   const status = t => { statusEl.textContent = t; };
+  let lastReport = null;
+  document.getElementById("report-btn").addEventListener("click", () => {
+    if (!lastReport) return;
+    const { r, bandName } = lastReport;
+    const set = (id, text) => { document.getElementById(id).textContent = text; };
+    set("rep-title", "VariantScope prediction report: " + r.gene + " p." + r.wt + r.position + r.mut);
+    set("rep-date", "Generated " + new Date().toISOString().slice(0, 10) + " in the browser. Research use only.");
+    set("rep-variant", r.gene + " p." + r.wt + r.position + r.mut + " (reference " + r.wt + ", position " + r.position + ", mutant " + r.mut + ")");
+    set("rep-accession", r.accession + ". " + r.isoformLabel + ". Source: " + r.source + ". Length " + r.seqLength + " amino acids.");
+    set("rep-validation", "Passed. Position " + r.position + " is " + r.wt + " in " + r.accession + ".");
+    set("rep-class", (r.calibrated >= 0.5 ? "Pathogenic" : "Benign") + " at threshold 0.50. Score band: " + bandName + ".");
+    set("rep-prob", r.calibrated.toFixed(3) + " (model-estimated probability under the research evaluation setting)");
+    set("rep-raw", r.raw.toFixed(3) + " before Platt calibration");
+    set("rep-esm", "ESM2 zero-shot log-odds " + r.logOdds.toFixed(2) + "; embedding delta norm " + r.deltaNorm.toFixed(2) + "; BLOSUM62 " + r.blosum + "; Grantham distance " + r.grantham + ".");
+    set("rep-training", r.trainingStatus === "represented" ? "Gene represented in training data. The deployment model was retrained on the complete modelling dataset, so this is not evidence of unseen-gene generalisation."
+      : r.trainingStatus === "not-represented" ? "Gene not represented in training data. The unseen-gene AUROC of 0.8956 is the relevant performance estimate."
+      : "Gene status unavailable. The training gene list could not be loaded.");
+    window.print();
+  });
   document.querySelectorAll("[data-example]").forEach(el => {
     el.addEventListener("click", () => {
       const [g, c] = el.dataset.example.split(" ");
@@ -300,7 +341,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const meta = [
         ["Gene symbol", r.gene],
         ["Reference protein", r.accession],
-        ["Isoform", "Canonical (" + r.source + ")"],
+        ["Reference sequence type", r.isoformLabel],
         ["Reference amino acid", r.wt],
         ["Mutant amino acid", r.mut],
         ["Position", String(r.position) + " of " + r.seqLength],
@@ -331,7 +372,13 @@ document.addEventListener("DOMContentLoaded", () => {
           ? "Gene not represented in training data. The unseen-gene AUROC of 0.8956 is the relevant performance estimate for a gene like this."
           : "Gene status unavailable: the training gene list could not be loaded, so representation in training data could not be checked for this prediction.";
       document.getElementById("about-accession").textContent =
-        r.accession + ", canonical isoform, source: " + r.source + ", length " + r.seqLength + " amino acids.";
+        r.accession + ", " + r.isoformLabel + ", source: " + r.source + ", length " + r.seqLength + " amino acids.";
+      document.getElementById("score-raw-fill").style.width = Math.round(r.raw * 100) + "%";
+      document.getElementById("score-raw-val").textContent = r.raw.toFixed(3);
+      document.getElementById("score-cal-fill").style.width = pct + "%";
+      document.getElementById("score-cal-val").textContent = r.calibrated.toFixed(3);
+      lastReport = { r, bandName, pct };
+      document.getElementById("report-btn").hidden = false;
       resultEl.hidden = false;
       status("");
     } catch (err) {
