@@ -95,7 +95,7 @@
           <li><strong>Reference sequence:</strong> <span id="about-accession">canonical isoform</span></li>
           <li><strong>Training snapshot:</strong> ClinVar release of 21 Dec 2026, 66,133 variants in 7,422 genes. The deployment model was retrained on the complete modelling dataset.</li>
           <li><strong>Validation:</strong> gene-disjoint AUROC 0.8956 (5x5 repeated cross-validation, genes held out whole).</li>
-          <li><strong>Calibration:</strong> Platt scaling fitted on gene-disjoint out-of-fold predictions for deployment. In an independent gene-disjoint 60/20/20 evaluation over 5 seeds, Platt ECE averaged 0.0156 per seed (pooled 0.0056, descriptive only).</li>
+          <li><strong>Calibration:</strong> Platt scaling fitted on gene-disjoint out-of-fold predictions for deployment. In independent gene-disjoint evaluation, Platt ECE averaged 0.0156 per seed (60/20/20, 5 seeds) and 0.0159 per outer fold in nested gene-disjoint calibration, down from 0.0323 uncalibrated in the nested design.</li>
           <li><strong>Limitations:</strong> 1,249 of 67,382 quality-filtered variants (about 1.9%) were excluded because they could not be matched to a UniProt sequence. Only 15.1% of the excluded variants were pathogenic, compared with 38.6% of the matched variants, so the estimates apply to the sequence-matched population and may not transfer to variants that fail sequence matching. Missense changes only. One canonical reference sequence per gene, so alternative transcript numbering can differ.</li>
           <li><strong>Use:</strong> research and teaching only. Not a clinical tool, not a diagnosis, and not a basis for medical decisions.</li>
         </ul>
