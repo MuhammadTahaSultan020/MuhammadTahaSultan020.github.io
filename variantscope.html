@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Archivo:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=14">
+<link rel="stylesheet" href="/style.css?v=15">
 </head>
 <body>
 <nav aria-label="Page sections"><div class="wrap">
@@ -56,7 +56,7 @@
   <section class="demo-box" aria-labelledby="demo-h">
     <p class="kicker">Live demo · runs in your browser</p>
     <h2 id="demo-h">Try VariantScope</h2>
-    <p class="sec-lead">Enter a gene and a missense protein change to get a calibrated pathogenicity probability. The prediction runs privately in your browser.</p>
+    <p class="sec-lead">Enter a gene and a missense protein change to get a model-estimated probability under the research evaluation setting. The prediction runs privately in your browser.</p>
     <form class="demo-form" id="demo-form">
       <label>Gene symbol
         <input id="gene" name="gene" type="text" placeholder="TP53" autocomplete="off" required>
@@ -80,9 +80,26 @@
     <p id="demo-status" role="status" aria-live="polite"></p>
     <div class="demo-result" id="demo-result" hidden>
       <h3 id="res-title"></h3>
+      <dl class="res-meta" id="res-meta"></dl>
+      <p class="res-class" id="res-class"></p>
+      <p class="res-prob-label">Model-estimated probability under the research evaluation setting</p>
       <div class="res-row"><span id="res-prob"></span><span id="res-band"></span></div>
       <div class="res-bar" aria-hidden="true"><div id="res-bar-fill"></div></div>
       <p id="res-explain"></p>
+      <p class="res-training" id="res-training"></p>
+      <p class="res-calib-note">Calibration can change under distribution shift. In a date-proxy temporal check, calibration error (ECE) was 0.208, so this probability should not be read as a fixed clinical risk.</p>
+      <details class="res-about" id="res-about">
+        <summary>About this prediction</summary>
+        <ul>
+          <li><strong>Model:</strong> VariantScope combined LightGBM + ESM2-8M (esm2_t6_8M_UR50D).</li>
+          <li><strong>Reference sequence:</strong> <span id="about-accession">canonical isoform</span></li>
+          <li><strong>Training snapshot:</strong> ClinVar release of 21 Dec 2026, 66,133 variants in 7,422 genes. The deployment model was retrained on the complete modelling dataset.</li>
+          <li><strong>Validation:</strong> gene-disjoint AUROC 0.8956 (5x5 repeated cross-validation, genes held out whole).</li>
+          <li><strong>Calibration:</strong> Platt scaling fitted on gene-disjoint out-of-fold predictions for deployment. In an independent gene-disjoint 60/20/20 evaluation over 5 seeds, Platt ECE averaged 0.0156 per seed (pooled 0.0056, descriptive only).</li>
+          <li><strong>Limitations:</strong> 1,249 of 67,382 quality-filtered variants (about 1.9%) were excluded because they could not be matched to a UniProt sequence. Only 15.1% of the excluded variants were pathogenic, compared with 38.6% of the matched variants, so the estimates apply to the sequence-matched population and may not transfer to variants that fail sequence matching. Missense changes only. One canonical reference sequence per gene, so alternative transcript numbering can differ.</li>
+          <li><strong>Use:</strong> research and teaching only. Not a clinical tool, not a diagnosis, and not a basis for medical decisions.</li>
+        </ul>
+      </details>
     </div>
     <p class="demo-note"><strong>Research only.</strong> VariantScope is a research model, not a clinical tool. Its predictions are not a diagnosis and must not guide medical decisions. The example variants were in the training data; the gene-disjoint AUROC of 0.896 is the honest estimate for novel genes.</p>
   </section>
@@ -103,6 +120,6 @@
   <p>© 2026 Muhammad Taha Sultan · BS Bioinformatics, Quaid-i-Azam University, Islamabad</p>
   <p><a href="/">Home</a> · <a rel="noopener" href="https://github.com/MuhammadTahaSultan020">GitHub</a> · <a rel="noopener" href="https://orcid.org/0009-0004-8849-6334">ORCID</a></p>
 </div></footer>
-<script src="/variantscope/demo.js?v=3" defer></script>
+<script src="/variantscope/demo.js?v=4" defer></script>
 </body>
 </html>
