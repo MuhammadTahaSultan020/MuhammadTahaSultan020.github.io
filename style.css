@@ -404,3 +404,21 @@ footer a:hover{color:var(--orange)}
 .res-about summary{cursor:pointer;font-family:var(--mono);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:.85rem;color:var(--teal)}
 .res-about ul{margin:.9rem 0 .2rem;padding-left:1.2rem;color:var(--ink2)}
 .res-about li{margin:.45rem 0}
+
+.score-compare{margin-top:1.4rem;max-width:44rem}
+.score-compare-title{font-family:var(--mono);font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.score-row{display:grid;grid-template-columns:minmax(130px,180px) 1fr 56px;gap:.8rem;align-items:center;margin:.45rem 0;font-family:var(--mono);font-size:.88rem}
+.score-track{height:12px;border:1.5px solid var(--line);background:#fff;overflow:hidden}
+.score-track div{height:100%;width:0;transition:width .6s ease}
+#score-raw-fill{background:var(--teal)}
+#score-cal-fill{background:var(--orange)}
+.score-compare-note{color:var(--muted);font-size:.92rem}
+#print-report{display:none}
+@media print{
+  body>*:not(#print-report){display:none!important}
+  #print-report{display:block!important;color:#111;font-size:11pt;line-height:1.5;padding:0}
+  #print-report h1{font-size:20pt;margin:0 0 .4rem}
+  #print-report dl div{border-top:1px solid #999;padding:.55rem 0}
+  #print-report dt{font-weight:700}
+  #print-report dd{margin:.15rem 0 0}
+}
