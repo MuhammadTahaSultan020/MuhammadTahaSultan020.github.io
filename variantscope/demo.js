@@ -190,8 +190,11 @@ async function getSequence(gene, status) {
     for (const iso of (c.isoforms || []))
       if (iso.isoformSequenceStatus === "Displayed") displayed = (iso.isoformIds || [])[0] || null;
   }
+  /* UniProt canonical sequence is the displayed isoform. Its suffix is not
+     always -1: MEN1 displays O00255-2 and MYC displays P01106-2. The entry
+     sequence returned by UniProt is that displayed isoform sequence. */
   const canonicalVerified = !hasAlt || (displayed !== null &&
-    (displayed === r.primaryAccession || displayed === r.primaryAccession + "-1"));
+    displayed.startsWith(r.primaryAccession + "-"));
   const isoformLabel = canonicalVerified
     ? "Canonical isoform (UniProt reviewed entry" + (displayed ? ", displayed isoform " + displayed : ", single reviewed sequence") + ")"
     : "Selected reviewed UniProt sequence (canonical status could not be verified for this entry)";
@@ -293,7 +296,33 @@ function band(p) {
   return ["High model score towards benign classification", "The model score is high towards the benign class. This is a model score, not clinical evidence."];
 }
 
-document.addEventListener("DOMContentLoaded", () => {
+
+function probabilityConvention(p) {
+  return "p(pathogenic) = " + p.toFixed(3) +
+    ", the model-estimated probability of pathogenic classification under the research evaluation setting. " +
+    "This is always the pathogenic probability, never the benign probability. " +
+    "The predicted class is " + (p >= 0.5 ? "pathogenic because the value is at or above" : "benign because the value is below") +
+    " the 0.50 threshold.";
+}
+
+function buildReportFields(r, bandName, dateText) {
+  return {
+    "rep-title": "VariantScope prediction report: " + r.gene + " p." + r.wt + r.position + r.mut,
+    "rep-date": "Generated " + (dateText || new Date().toISOString().slice(0, 10)) + " in the browser. Research use only.",
+    "rep-variant": r.gene + " p." + r.wt + r.position + r.mut + " (reference " + r.wt + ", position " + r.position + ", mutant " + r.mut + ")",
+    "rep-accession": r.accession + ". " + r.isoformLabel + ". Source: " + r.source + ". Length " + r.seqLength + " amino acids.",
+    "rep-validation": "Passed. Position " + r.position + " is " + r.wt + " in " + r.accession + ".",
+    "rep-class": (r.calibrated >= 0.5 ? "Pathogenic" : "Benign") + " at threshold 0.50, because p(pathogenic) = " + r.calibrated.toFixed(3) + " is " + (r.calibrated >= 0.5 ? "at or above" : "below") + " 0.50. Score band: " + bandName + ".",
+    "rep-prob": probabilityConvention(r.calibrated),
+    "rep-raw": r.raw.toFixed(3) + " before Platt calibration. This raw score is also on the pathogenic side of the scale.",
+    "rep-esm": "ESM2 zero-shot log-odds " + r.logOdds.toFixed(2) + "; embedding delta norm " + r.deltaNorm.toFixed(2) + "; BLOSUM62 " + r.blosum + "; Grantham distance " + r.grantham + ".",
+    "rep-training": r.trainingStatus === "represented" ? "Gene represented in training data. The deployment model was retrained on the complete modelling dataset, so this is not evidence of unseen-gene generalisation."
+      : r.trainingStatus === "not-represented" ? "Gene not represented in training data. The unseen-gene AUROC of 0.8956 is the relevant performance estimate."
+      : "Gene status unavailable. The training gene list could not be loaded."
+  };
+}
+
+if (typeof document !== "undefined") document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("demo-form");
   const statusEl = document.getElementById("demo-status");
   const resultEl = document.getElementById("demo-result");
@@ -302,20 +331,9 @@ document.addEventListener("DOMContentLoaded", () => {
   let lastReport = null;
   document.getElementById("report-btn").addEventListener("click", () => {
     if (!lastReport) return;
-    const { r, bandName } = lastReport;
-    const set = (id, text) => { document.getElementById(id).textContent = text; };
-    set("rep-title", "VariantScope prediction report: " + r.gene + " p." + r.wt + r.position + r.mut);
-    set("rep-date", "Generated " + new Date().toISOString().slice(0, 10) + " in the browser. Research use only.");
-    set("rep-variant", r.gene + " p." + r.wt + r.position + r.mut + " (reference " + r.wt + ", position " + r.position + ", mutant " + r.mut + ")");
-    set("rep-accession", r.accession + ". " + r.isoformLabel + ". Source: " + r.source + ". Length " + r.seqLength + " amino acids.");
-    set("rep-validation", "Passed. Position " + r.position + " is " + r.wt + " in " + r.accession + ".");
-    set("rep-class", (r.calibrated >= 0.5 ? "Pathogenic" : "Benign") + " at threshold 0.50. Score band: " + bandName + ".");
-    set("rep-prob", r.calibrated.toFixed(3) + " (model-estimated probability under the research evaluation setting)");
-    set("rep-raw", r.raw.toFixed(3) + " before Platt calibration");
-    set("rep-esm", "ESM2 zero-shot log-odds " + r.logOdds.toFixed(2) + "; embedding delta norm " + r.deltaNorm.toFixed(2) + "; BLOSUM62 " + r.blosum + "; Grantham distance " + r.grantham + ".");
-    set("rep-training", r.trainingStatus === "represented" ? "Gene represented in training data. The deployment model was retrained on the complete modelling dataset, so this is not evidence of unseen-gene generalisation."
-      : r.trainingStatus === "not-represented" ? "Gene not represented in training data. The unseen-gene AUROC of 0.8956 is the relevant performance estimate."
-      : "Gene status unavailable. The training gene list could not be loaded.");
+    const fields = buildReportFields(lastReport.r, lastReport.bandName);
+    for (const [id, text] of Object.entries(fields))
+      document.getElementById(id).textContent = text;
     window.print();
   });
   document.querySelectorAll("[data-example]").forEach(el => {
@@ -361,7 +379,8 @@ document.addEventListener("DOMContentLoaded", () => {
       document.getElementById("res-bar-fill").style.width = pct + "%";
       document.getElementById("res-band").textContent = bandName;
       document.getElementById("res-explain").textContent =
-        bandText + " Model-estimated probability " + r.calibrated.toFixed(3) +
+        bandText + " Read the probability as p(pathogenic) = " + r.calibrated.toFixed(3) +
+        ", the model-estimated probability of pathogenic classification. It is not a benign probability: a value below 0.50 gives a benign predicted class." +
         " (raw model score " + r.raw.toFixed(3) + "). ESM2 zero-shot log-odds " +
         r.logOdds.toFixed(2) + " (more negative means the mutant is less compatible with evolutionary context); " +
         "BLOSUM62 " + r.blosum + ", Grantham distance " + r.grantham + ".";
@@ -386,3 +405,5 @@ document.addEventListener("DOMContentLoaded", () => {
     } finally { btn.disabled = false; }
   });
 });
+
+if (typeof module !== "undefined" && module.exports) module.exports = { band, buildReportFields, probabilityConvention, parseChange, nonMissenseError };
