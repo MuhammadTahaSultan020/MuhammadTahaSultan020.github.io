@@ -16,6 +16,7 @@ const PLATT_A = 0.8664, PLATT_B = 0.1633;
 const WINDOW = 100;
 
 let esmSession = null, clfSession = null, geneDb = null, loading = null;
+let trainingGenes = null, trainingGenesPromise = null;
 
 function phase1Features(wt, mut, position) {
   const wi = AA_ORDER.indexOf(wt), mi = AA_ORDER.indexOf(mut);
@@ -84,12 +85,34 @@ function parseChange(text) {
   let m = t.match(/^([A-Za-z]{3})(\d+)([A-Za-z]{3})$/);
   if (m) {
     const cap = x => x.charAt(0).toUpperCase() + x.slice(1).toLowerCase();
-    if (AA3[cap(m[1])] && AA3[cap(m[3])])
-      return { wt: AA3[cap(m[1])], position: +m[2], mut: AA3[cap(m[3])] };
+    const wt3 = cap(m[1]), mut3 = cap(m[3]);
+    if (!AA3[wt3] || !AA3[mut3]) {
+      const bad = !AA3[wt3] ? wt3 : mut3;
+      throw new Error("Unsupported amino acid \"" + bad + "\". Use one of the 20 standard amino acids, for example p.Arg248Gln or R248Q. Codes such as Ter, Sec, Pyl, Xaa, Asx and Glx are not scored.");
+    }
+    return { wt: AA3[wt3], position: +m[2], mut: AA3[mut3] };
   }
-  m = t.match(/^([A-Z])(\d+)([A-Z])$/i);
-  if (m) return { wt: m[1].toUpperCase(), position: +m[2], mut: m[3].toUpperCase() };
+  m = t.match(/^([A-Za-z])(\d+)([A-Za-z])$/);
+  if (m) {
+    const wt = m[1].toUpperCase(), mut = m[3].toUpperCase();
+    if (!AA_ORDER.includes(wt) || !AA_ORDER.includes(mut)) {
+      const bad = !AA_ORDER.includes(wt) ? wt : mut;
+      throw new Error("Unsupported amino acid \"" + bad + "\". Use one of the 20 standard amino acid letters (" + AA_ORDER + "). Letters such as X, B, Z, U, O and J are not scored.");
+    }
+    return { wt, position: +m[2], mut };
+  }
   return null;
+}
+
+async function loadTrainingGenes() {
+  if (trainingGenes) return trainingGenes;
+  if (!trainingGenesPromise) {
+    trainingGenesPromise = fetch("/variantscope/training_genes.json")
+      .then(res => { if (!res.ok) throw new Error("training gene list unavailable"); return res.json(); })
+      .then(list => { trainingGenes = new Set(list); return trainingGenes; })
+      .catch(() => null);
+  }
+  return trainingGenesPromise;
 }
 
 async function fetchWithProgress(url, onProgress) {
@@ -139,18 +162,22 @@ async function loadModels(status) {
 
 async function getSequence(gene, status) {
   if (!geneDb) geneDb = await (await fetch("/variantscope/genes.json")).json();
-  if (geneDb[gene]) return geneDb[gene];
+  if (geneDb[gene]) return { accession: geneDb[gene].accession, sequence: geneDb[gene].sequence,
+                             source: "bundled sequence", ambiguousAccessions: [] };
   status("Fetching " + gene + " sequence from UniProt…");
   const q = encodeURIComponent("gene_exact:" + gene + " AND organism_id:9606 AND reviewed:true");
   const url = "https://rest.uniprot.org/uniprotkb/search?query=" + q +
-              "&fields=accession,sequence&format=json&size=5";
+              "&fields=accession,sequence&format=json&size=10";
   const res = await fetch(url);
-  if (!res.ok) throw new Error("UniProt lookup failed for gene " + gene + ".");
+  if (!res.ok) throw new Error("UniProt lookup failed for gene " + gene + " (HTTP " + res.status + "). Check your connection and try again.");
   const data = await res.json();
   if (!data.results || !data.results.length)
-    throw new Error("Gene " + gene + " not found in reviewed human UniProt. Check the symbol (e.g. TP53, BRCA1).");
+    throw new Error("Unknown gene: " + gene + " was not found in reviewed human UniProt. Check the symbol (for example TP53 or BRCA1) and use the official human gene symbol.");
+  const accessions = [...new Set(data.results.map(r => r.primaryAccession))];
   const r = data.results[0];
-  return { accession: r.primaryAccession, sequence: r.sequence.value };
+  return { accession: r.primaryAccession, sequence: r.sequence.value,
+           source: "UniProt reviewed human",
+           ambiguousAccessions: accessions.length > 1 ? accessions : [] };
 }
 
 async function runEsm(windowSeq) {
@@ -167,11 +194,11 @@ async function runEsm(windowSeq) {
 }
 
 async function predict(gene, changeText, status) {
+  const specific = nonMissenseError(gene, changeText);
+  if (specific) throw new Error(specific);
   const parsed = parseChange(changeText);
-  if (!parsed) {
-    const specific = nonMissenseError(gene, changeText);
-    throw new Error(specific || "Could not read that protein change. Use a missense change like p.Arg248Gln or R248Q.");
-  }
+  if (!parsed)
+    throw new Error("Could not read that protein change. Use a missense change like p.Arg248Gln or R248Q.");
   const { wt, position, mut } = parsed;
   if (!AA_ORDER.includes(wt) || !AA_ORDER.includes(mut))
     throw new Error("Wild-type and mutant must be standard amino acids.");
@@ -180,13 +207,16 @@ async function predict(gene, changeText, status) {
   const entry = await getSequence(gene.toUpperCase(), status);
   const seq = entry.sequence;
   if (position < 1 || position > seq.length)
-    throw new Error("Position " + position + " is outside " + gene.toUpperCase() +
-      " (" + entry.accession + ", length " + seq.length + ").");
+    throw new Error("Invalid position " + position + ": " + gene.toUpperCase() + " (" + entry.accession +
+      ", canonical isoform, " + entry.source + ") is " + seq.length +
+      " amino acids long, so valid positions are 1 to " + seq.length + ".");
   const actual = seq[position - 1];
   if (actual !== wt)
-    throw new Error("Wild-type mismatch: " + gene.toUpperCase() + " (" + entry.accession +
-      ") has " + actual + " at position " + position + ", not " + wt +
-      ". Check the transcript/isoform numbering.");
+    throw new Error("Wild-type mismatch: you entered " + wt + " at position " + position + ", but " +
+      gene.toUpperCase() + " (" + entry.accession + ", canonical isoform, " + entry.source +
+      ", length " + seq.length + ") has " + actual + " there. Expected " + actual + ", got " + wt +
+      ". This often means the change uses different transcript or isoform numbering. Check the numbering against " +
+      entry.accession + " and try again.");
   const start = Math.max(0, position - 1 - WINDOW);
   const end = Math.min(seq.length, position + WINDOW);
   const win = seq.slice(start, end);
@@ -221,7 +251,11 @@ async function predict(gene, changeText, status) {
   const raw = probs[1];
   const eps = 1e-6, pc = Math.min(1 - eps, Math.max(eps, raw));
   const calibrated = 1 / (1 + Math.exp(-(PLATT_A * Math.log(pc / (1 - pc)) + PLATT_B)));
+  const training = await loadTrainingGenes();
   return { gene: gene.toUpperCase(), wt, position, mut, accession: entry.accession,
+           source: entry.source, seqLength: seq.length,
+           ambiguousAccessions: entry.ambiguousAccessions || [],
+           trainingStatus: training ? (training.has(gene.toUpperCase()) ? "represented" : "not-represented") : "unavailable",
            raw, calibrated, logOdds,
            blosum: BLOSUM[AA_ORDER.indexOf(wt)][AA_ORDER.indexOf(mut)],
            grantham: GRANTHAM[AA_ORDER.indexOf(wt)][AA_ORDER.indexOf(mut)] };
@@ -262,15 +296,42 @@ document.addEventListener("DOMContentLoaded", () => {
       const [bandName, bandText] = band(r.calibrated);
       const pct = Math.round(r.calibrated * 100);
       document.getElementById("res-title").textContent =
-        r.gene + " p." + r.wt + r.position + r.mut + "  (" + r.accession + ")";
+        r.gene + " p." + r.wt + r.position + r.mut;
+      const meta = [
+        ["Gene symbol", r.gene],
+        ["Reference protein", r.accession],
+        ["Isoform", "Canonical (" + r.source + ")"],
+        ["Reference amino acid", r.wt],
+        ["Mutant amino acid", r.mut],
+        ["Position", String(r.position) + " of " + r.seqLength],
+        ["Sequence validation", "Passed: position " + r.position + " is " + r.wt + " in " + r.accession]
+      ];
+      if (r.ambiguousAccessions.length > 1)
+        meta.push(["Mapping note", "UniProt returned " + r.ambiguousAccessions.length +
+          " reviewed entries for this gene (" + r.ambiguousAccessions.join(", ") +
+          "). This prediction used " + r.accession + "."]);
+      document.getElementById("res-meta").innerHTML = meta.map(
+        ([k, v]) => "<div><dt>" + k + "</dt><dd></dd></div>").join("");
+      document.querySelectorAll("#res-meta dd").forEach((dd, i) => { dd.textContent = meta[i][1]; });
+      document.getElementById("res-class").textContent =
+        "Predicted class: " + (r.calibrated >= 0.5 ? "Pathogenic" : "Benign") +
+        " (threshold 0.50, shown separately from the probability below)";
       document.getElementById("res-prob").textContent = pct + "%";
       document.getElementById("res-bar-fill").style.width = pct + "%";
       document.getElementById("res-band").textContent = bandName;
       document.getElementById("res-explain").textContent =
-        bandText + " Calibrated pathogenicity probability " + r.calibrated.toFixed(3) +
+        bandText + " Model-estimated probability " + r.calibrated.toFixed(3) +
         " (raw model score " + r.raw.toFixed(3) + "). ESM2 zero-shot log-odds " +
-        r.logOdds.toFixed(2) + " (more negative = mutant less compatible with evolutionary context); " +
+        r.logOdds.toFixed(2) + " (more negative means the mutant is less compatible with evolutionary context); " +
         "BLOSUM62 " + r.blosum + ", Grantham distance " + r.grantham + ".";
+      document.getElementById("res-training").textContent =
+        r.trainingStatus === "represented"
+          ? "Gene represented in training data. The deployment model was retrained on the complete modelling dataset, so a prediction for a represented gene is not evidence of unseen-gene generalisation. The unseen-gene AUROC of 0.8956 is the honest estimate for a new gene."
+          : r.trainingStatus === "not-represented"
+          ? "Gene not represented in training data. The unseen-gene AUROC of 0.8956 is the relevant performance estimate for a gene like this."
+          : "Gene status unavailable: the training gene list could not be loaded, so representation in training data could not be checked for this prediction.";
+      document.getElementById("about-accession").textContent =
+        r.accession + ", canonical isoform, source: " + r.source + ", length " + r.seqLength + " amino acids.";
       resultEl.hidden = false;
       status("");
     } catch (err) {
