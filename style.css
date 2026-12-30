@@ -429,7 +429,7 @@ footer a:hover{color:var(--orange)}
   .wrap{padding-left:1.1rem;padding-right:1.1rem}
   nav .wrap{flex-direction:column;align-items:stretch;gap:.3rem;padding-top:.6rem;padding-bottom:.55rem}
   .logo{font-size:1rem}
-  nav ul{width:100%;min-width:0;justify-content:flex-start;overflow-x:auto;padding-bottom:.1rem}
+  nav ul{width:100%;min-width:0;justify-content:flex-start;overflow-x:auto;padding-bottom:.1rem;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
   nav ul a{padding:.55rem .1rem}
   header.hero{padding-top:9.5rem}
   .hero-grid{grid-template-columns:minmax(0,1fr)}
