@@ -422,3 +422,28 @@ footer a:hover{color:var(--orange)}
   #print-report dt{font-weight:700}
   #print-report dd{margin:.15rem 0 0}
 }
+
+/* mobile layout fixes (2026-12-29 phone-width audit): nav, hero, tap targets */
+@media(max-width:640px){
+  html{scroll-padding-top:8rem}
+  .wrap{padding-left:1.1rem;padding-right:1.1rem}
+  nav .wrap{flex-direction:column;align-items:stretch;gap:.3rem;padding-top:.6rem;padding-bottom:.55rem}
+  .logo{font-size:1rem}
+  nav ul{width:100%;min-width:0;justify-content:flex-start;overflow-x:auto;padding-bottom:.1rem}
+  nav ul a{padding:.55rem .1rem}
+  header.hero{padding-top:9.5rem}
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-text,.hero-figure{min-width:0;max-width:100%}
+  .eyebrow{font-size:.68rem;letter-spacing:.14em;line-height:1.7}
+  .eyebrow::before{content:""}
+  h1{font-size:clamp(2.55rem,13vw,3.4rem)}
+  .subtitle{font-size:1.18rem}
+  .lead{font-size:1rem;max-width:100%}
+  .btn-row{flex-direction:column;padding-right:.4rem}
+  .btn-row .btn{width:100%;padding:.85rem .8rem}
+  .seq-strip{font-size:.64rem;letter-spacing:.17em}
+  .tags a{display:inline-block;padding:.35rem 0}
+  footer{padding-bottom:5.5rem}
+  footer a{display:inline-block;padding:.35rem 0}
+  #to-top{right:.8rem;bottom:.8rem;width:44px;height:44px}
+}
