@@ -492,7 +492,7 @@ if (toTop) {
     }
   }
   var navLinks={};
-  document.querySelectorAll("nav ul a").forEach(function(a){ navLinks[a.getAttribute("href").slice(1)]=a; });
+  document.querySelectorAll("nav ul a").forEach(function(a){ var h=a.getAttribute("href"); if(h&&h.charAt(0)==="#") navLinks[h.slice(1)]=a; });
   if("IntersectionObserver" in window){
     var spy=new IntersectionObserver(function(entries){
       entries.forEach(function(en){
@@ -502,7 +502,7 @@ if (toTop) {
         }
       });
     },{rootMargin:"-38% 0px -55% 0px"});
-    ["about","projects","skills","education","contact"].forEach(function(id){
+    Object.keys(navLinks).forEach(function(id){
       var s=document.getElementById(id); if(s) spy.observe(s);
     });
   }
